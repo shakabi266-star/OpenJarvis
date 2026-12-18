@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Naina</string>
+    <string name="a11y_desc">Naina आपकी आवाज़ पर फ़ोन की स्क्रीन पढ़ती है और टैप, टाइप, स्क्रोल जैसे काम करती है।</string>
+</resources>

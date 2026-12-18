@@ -1,9 +1,15 @@
-name: Build OpenJarvis Android APK
+name: Build Naina APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, naina-app]
+    paths:
+      - "naina-android/**"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -13,38 +19,40 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22.22'
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: "17"
 
-      - name: Install npm
-        run: npm install -g npm@11.19.0
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Install frontend dependencies
-        working-directory: frontend
-        run: npm ci
-
-      - name: Build frontend
-        working-directory: frontend
-        run: npm run build
-
-      - name: Sync Android
-        working-directory: frontend
-        run: npx cap sync android
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
 
       - name: Build APK
-        working-directory: frontend/android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        working-directory: naina-android
+        run: gradle --no-daemon assembleRelease
 
-      - name: Upload APK
+      - name: Rename APK
+        run: cp naina-android/app/build/outputs/apk/release/app-release.apk Naina.apk
+
+      - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OpenJarvis-Android-APK
-          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
+          name: Naina-apk
+          path: Naina.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: naina-latest
+          name: Naina (latest APK)
+          body: |
+            Naina - voice-only phone assistant.
+            Download **Naina.apk**, install it, and follow the permission buttons inside the app.
+          files: Naina.apk
+          prerelease: false
