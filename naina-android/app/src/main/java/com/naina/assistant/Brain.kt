@@ -8,7 +8,56 @@ import java.net.URL
 /** Talks to Google Gemini over plain HTTPS (no SDK, keeps the APK small). */
 class Brain(private val prefs: Prefs) {
 
-    fun ask(history: List<JSONObject>): JSONObject {
+    fun ask(history: List<JSONObject>): JSONObject =
+        if (prefs.provider == "gemini") askGemini(history) else askOpenAiStyle(history)
+
+    /** Used by the "API जाँचो" button. Returns a human readable result or throws with the real error. */
+    fun test(): String {
+        val r = ask(listOf(msg("user", "Reply with exactly this JSON: {\"say\":\"ठीक है\",\"actions\":[],\"done\":true}")))
+        return "जवाब मिला: " + r.optString("say", r.toString().take(120))
+    }
+
+    /** Groq and other OpenAI-compatible servers. */
+    private fun askOpenAiStyle(history: List<JSONObject>): JSONObject {
+        val key = prefs.apiKey
+        if (key.isBlank()) throw IllegalStateException("API key नहीं डाली है")
+
+        val msgs = JSONArray()
+        msgs.put(JSONObject().put("role", "system").put("content", SYSTEM_PROMPT))
+        history.forEach { h ->
+            val role = if (h.optString("role") == "model") "assistant" else "user"
+            val text = h.getJSONArray("parts").getJSONObject(0).optString("text", "")
+            msgs.put(JSONObject().put("role", role).put("content", text))
+        }
+        val body = JSONObject()
+            .put("model", prefs.model)
+            .put("messages", msgs)
+            .put("temperature", 0.3)
+            .put("response_format", JSONObject().put("type", "json_object"))
+
+        val url = URL("https://api.groq.com/openai/v1/chat/completions")
+        val conn = url.openConnection() as HttpURLConnection
+        try {
+            conn.requestMethod = "POST"
+            conn.connectTimeout = 20000
+            conn.readTimeout = 60000
+            conn.doOutput = true
+            conn.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            conn.setRequestProperty("Authorization", "Bearer $key")
+            conn.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
+            val code = conn.responseCode
+            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+            val text = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
+            if (code !in 200..299) throw RuntimeException("API error $code: ${text.take(300)}")
+            val content = JSONObject(text).getJSONArray("choices").getJSONObject(0)
+                .getJSONObject("message").optString("content", "")
+            return parseJson(content)
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun askGemini(history: List<JSONObject>): JSONObject {
         val key = prefs.apiKey
         if (key.isBlank()) throw IllegalStateException("API key नहीं डाली है")
 
@@ -41,9 +90,9 @@ class Brain(private val prefs: Prefs) {
             val text = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
             if (code !in 200..299) throw RuntimeException("API error $code: ${text.take(300)}")
 
-            val parts = JSONObject(text)
-                .getJSONArray("candidates").getJSONObject(0)
-                .getJSONObject("content").getJSONArray("parts")
+            val cands = JSONObject(text).optJSONArray("candidates")
+            if (cands == null || cands.length() == 0) throw RuntimeException("Gemini ने जवाब नहीं दिया: ${text.take(200)}")
+            val parts = cands.getJSONObject(0).getJSONObject("content").getJSONArray("parts")
             val sb = StringBuilder()
             for (i in 0 until parts.length()) sb.append(parts.getJSONObject(i).optString("text", ""))
             return parseJson(sb.toString())

@@ -5,25 +5,34 @@ import android.content.Context
 class Prefs(ctx: Context) {
     private val sp = ctx.applicationContext.getSharedPreferences("naina", Context.MODE_PRIVATE)
 
+    /** "groq" (free, very fast) or "gemini". Only used for things the offline commands cannot do. */
+    var provider: String
+        get() = sp.getString("provider", "groq") ?: "groq"
+        set(v) { sp.edit().putString("provider", v).apply() }
+
     var apiKey: String
-        get() = sp.getString("apiKey", "") ?: ""
-        set(v) { sp.edit().putString("apiKey", v.trim()).apply() }
+        get() = sp.getString("key_$provider", "") ?: ""
+        set(v) { sp.edit().putString("key_$provider", v.trim()).apply() }
 
     var model: String
-        get() = sp.getString("model", DEFAULT_MODEL) ?: DEFAULT_MODEL
-        set(v) { sp.edit().putString("model", v.trim().ifEmpty { DEFAULT_MODEL }).apply() }
+        get() = sp.getString("model_$provider", defaultModel(provider)) ?: defaultModel(provider)
+        set(v) { sp.edit().putString("model_$provider", v.trim().ifEmpty { defaultModel(provider) }).apply() }
 
-    /** BCP-47 tag used for speech recognition and TTS, e.g. hi-IN or en-IN. */
+    /** BCP-47 tag used for speech recognition model and TTS, e.g. hi-IN or en-IN. */
     var language: String
         get() = sp.getString("language", "hi-IN") ?: "hi-IN"
         set(v) { sp.edit().putString("language", v).apply() }
 
-    /** true = always listening for the word "Naina"; false = only when the user taps the mic. */
+    /** true = react only after hearing "Naina"; false = treat everything heard as a command. */
     var wakeWord: Boolean
         get() = sp.getBoolean("wakeWord", true)
         set(v) { sp.edit().putBoolean("wakeWord", v).apply() }
 
     companion object {
-        const val DEFAULT_MODEL = "gemini-2.5-flash"
+        fun defaultModel(provider: String) =
+            if (provider == "gemini") "gemini-2.5-flash" else "llama-3.3-70b-versatile"
+
+        fun keyHelp(provider: String) =
+            if (provider == "gemini") "aistudio.google.com" else "console.groq.com/keys"
     }
 }

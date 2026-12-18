@@ -2,6 +2,7 @@ package com.naina.assistant
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -23,10 +24,11 @@ import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import kotlin.concurrent.thread
 
 /**
- * Single screen: start/stop, permission buttons (each one is requested ONLY when tapped),
- * AI settings and a small log. Daily use is by voice, this screen is for setup.
+ * Single screen: start/stop, voice model download, permission buttons (each one is requested
+ * ONLY when tapped), optional AI settings and a small log. Daily use is by voice.
  */
 class MainActivity : Activity() {
 
@@ -35,8 +37,22 @@ class MainActivity : Activity() {
     private lateinit var logView: TextView
     private lateinit var toggleBtn: Button
     private lateinit var langBtn: Button
+    private lateinit var modelView: TextView
+    private lateinit var modelBtn: Button
+    private lateinit var providerBtn: Button
+    private lateinit var keyEdit: EditText
+    private lateinit var modelEdit: EditText
     private val rows = ArrayList<Pair<Perm, TextView>>()
     private val ui = Handler(Looper.getMainLooper())
+
+    @Volatile
+    private var downloading = false
+
+    @Volatile
+    private var dlPercent = 0
+
+    @Volatile
+    private var dlError: String? = null
 
     private class Perm(
         val label: String,
@@ -63,6 +79,27 @@ class MainActivity : Activity() {
         root.addView(toggleBtn)
         root.addView(button("🎤 अभी बोलिए (बिना \"नैना\" बोले)") { listenOnce() })
 
+        root.addView(heading("आवाज़ का मॉडल (एक बार)"))
+        root.addView(
+            label(
+                "नैना आपकी आवाज़ फ़ोन पर ही समझती है, इंटरनेट या API के बिना। " +
+                    "इसके लिए एक बार छोटा मॉडल डाउनलोड करना होगा (इंटरनेट चाहिए)।",
+                13f, false
+            )
+        )
+        modelView = label("", 14f, false)
+        root.addView(modelView)
+        modelBtn = button("") { downloadModel() }
+        root.addView(modelBtn)
+        langBtn = button("") {
+            prefs.language = if (prefs.language == "hi-IN") "en-IN" else "hi-IN"
+            if (NainaService.running) {
+                startService(Intent(this, NainaService::class.java).setAction(NainaService.ACTION_STOP))
+            }
+            refresh()
+        }
+        root.addView(langBtn)
+
         root.addView(heading("अनुमतियाँ"))
         root.addView(label("हर अनुमति आप खुद बटन दबाकर देंगे। अपने आप कुछ नहीं माँगा जाएगा।", 13f, false))
         for (p in perms()) {
@@ -86,43 +123,47 @@ class MainActivity : Activity() {
         }
         root.addView(button("Accessibility 'Restricted settings' खुल नहीं रही? यहाँ दबाइए") { openAppDetails() })
 
-        root.addView(heading("AI सेटिंग"))
-        root.addView(label("Gemini API key (aistudio.google.com से मुफ़्त मिलती है):", 13f, false))
-        val keyEdit = EditText(this)
+        root.addView(heading("AI (वैकल्पिक)"))
+        root.addView(
+            label(
+                "कॉल, ऐप खोलना, अलार्म, टॉर्च, वॉल्यूम, स्क्रॉल, वापस/होम जैसे आम काम बिना AI के होते हैं। " +
+                    "AI की key सिर्फ़ मुश्किल कामों (जैसे किसी ऐप के अंदर कई कदम) के लिए चाहिए।",
+                13f, false
+            )
+        )
+        providerBtn = button("") {
+            saveAiFields()
+            prefs.provider = if (prefs.provider == "groq") "gemini" else "groq"
+            recreate()
+        }
+        root.addView(providerBtn)
+        keyEdit = EditText(this)
         keyEdit.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         keyEdit.hint = "API key"
         keyEdit.setText(prefs.apiKey)
         root.addView(keyEdit)
         root.addView(label("मॉडल का नाम:", 13f, false))
-        val modelEdit = EditText(this)
+        modelEdit = EditText(this)
         modelEdit.inputType = InputType.TYPE_CLASS_TEXT
         modelEdit.setText(prefs.model)
         root.addView(modelEdit)
-
-        langBtn = button("") {
-            prefs.language = if (prefs.language == "hi-IN") "en-IN" else "hi-IN"
-            refresh()
-        }
-        root.addView(langBtn)
+        root.addView(button("सेव करो और API जाँचो") { saveAndTestApi() })
 
         val wake = Switch(this)
-        wake.text = "हमेशा सुनो और \"नैना\" बोलने पर जागो"
+        wake.text = "\"नैना\" बोलने पर ही जागो (बंद करने पर जो सुनूँगी उसे कमांड मानूँगी)"
         wake.isChecked = prefs.wakeWord
         wake.setOnCheckedChangeListener { _, checked -> prefs.wakeWord = checked }
         root.addView(wake)
 
-        root.addView(button("सेटिंग सेव करो") {
-            prefs.apiKey = keyEdit.text.toString()
-            prefs.model = modelEdit.text.toString()
-            Toast.makeText(this, "सेव हो गया। सेवा चालू हो तो बंद करके फिर चालू कीजिए।", Toast.LENGTH_LONG).show()
-            refresh()
-        })
-
-        root.addView(label(
-            "ध्यान: स्क्रीन पर दिखने वाला टेक्स्ट AI (Google Gemini) को भेजा जाता है। " +
-                "बैंक/पेमेंट ऐप, पासवर्ड और OTP के साथ इस्तेमाल न करें। Naina पासवर्ड/पेमेंट करने से मना करती है।",
-            12f, false
-        ))
+        root.addView(
+            label(
+                "ध्यान: जब Naina चालू है तब माइक लगातार खुला रहता है (ऊपर हरा बिंदु दिखेगा), " +
+                    "पर आवाज़ फ़ोन पर ही समझी जाती है, कहीं भेजी नहीं जाती। AI का इस्तेमाल करने पर ही " +
+                    "आपका कमांड और स्क्रीन का टेक्स्ट AI कंपनी को जाता है। " +
+                    "बैंक/पेमेंट ऐप, पासवर्ड और OTP के साथ AI इस्तेमाल न करें।",
+                12f, false
+            )
+        )
 
         root.addView(heading("हाल की बातें"))
         logView = label("", 13f, false)
@@ -155,17 +196,86 @@ class MainActivity : Activity() {
     }
 
     private fun refresh() {
+        val code = Models.code(prefs.language)
+        val modelOk = Models.ready(this, code)
+
         val sb = StringBuilder()
         sb.append(if (NainaService.running) "सेवा: चालू ✅" else "सेवा: बंद")
+        sb.append("\nआवाज़ का मॉडल: ").append(if (modelOk) "तैयार ✅" else "डाउनलोड नहीं हुआ ❌")
         sb.append("\nस्क्रीन-कंट्रोल (Accessibility): ").append(if (a11yEnabled()) "चालू ✅" else "बंद ❌")
-        sb.append("\nAPI key: ").append(if (prefs.apiKey.isNotBlank()) "डाली हुई ✅" else "नहीं डाली ❌")
+        sb.append("\nAI key (वैकल्पिक): ").append(if (prefs.apiKey.isNotBlank()) "डाली हुई ✅" else "नहीं डाली")
         statusView.text = sb.toString()
+
         toggleBtn.text = if (NainaService.running) "⏹ नैना बंद करो" else "▶ नैना चालू करो"
         langBtn.text = "बोलने की भाषा: " + if (prefs.language == "hi-IN") "हिन्दी (बदलने के लिए दबाएँ)" else "English (बदलने के लिए दबाएँ)"
+        providerBtn.text = "AI कंपनी: " + (if (prefs.provider == "groq") "Groq (मुफ़्त, तेज़)" else "Google Gemini") +
+            " - बदलने के लिए दबाएँ\nkey यहाँ मिलेगी: " + Prefs.keyHelp(prefs.provider)
+
+        when {
+            downloading -> {
+                modelView.text = "डाउनलोड हो रहा है… $dlPercent%"
+                modelBtn.isEnabled = false
+                modelBtn.text = "रुकिए…"
+            }
+            modelOk -> {
+                modelView.text = "मॉडल तैयार है, अब इंटरनेट के बिना भी सुनेगी।"
+                modelBtn.isEnabled = true
+                modelBtn.text = "मॉडल दोबारा डाउनलोड करो"
+            }
+            else -> {
+                modelView.text = (dlError?.let { "❌ $it\n" } ?: "") + "मॉडल का साइज़ करीब ${Models.sizeMb(code)} MB है।"
+                modelBtn.isEnabled = true
+                modelBtn.text = "⬇ मॉडल डाउनलोड करो (${Models.sizeMb(code)} MB)"
+            }
+        }
         for ((p, v) in rows) v.text = if (p.granted()) "✅" else "❌"
     }
 
     // ------------------------------------------------------------------ actions
+
+    private fun downloadModel() {
+        if (downloading) return
+        val code = Models.code(prefs.language)
+        downloading = true
+        dlPercent = 0
+        dlError = null
+        refresh()
+        thread {
+            try {
+                Models.download(this, code) { dlPercent = it }
+            } catch (e: Exception) {
+                dlError = e.message ?: e.toString()
+            }
+            downloading = false
+            ui.post { refresh() }
+        }
+    }
+
+    private fun saveAiFields() {
+        prefs.apiKey = keyEdit.text.toString()
+        prefs.model = modelEdit.text.toString()
+    }
+
+    private fun saveAndTestApi() {
+        saveAiFields()
+        if (prefs.apiKey.isBlank()) {
+            Toast.makeText(this, "पहले API key डालिए", Toast.LENGTH_LONG).show()
+            return
+        }
+        Toast.makeText(this, "जाँच रही हूँ…", Toast.LENGTH_SHORT).show()
+        val snapshot = Prefs(this)
+        thread {
+            val msg = try {
+                "✅ " + Brain(snapshot).test()
+            } catch (e: Exception) {
+                "❌ " + (e.message ?: e.toString())
+            }
+            ui.post {
+                AlertDialog.Builder(this).setTitle("API जाँच").setMessage(msg).setPositiveButton("ठीक है", null).show()
+                refresh()
+            }
+        }
+    }
 
     private fun toggleService() {
         if (NainaService.running) {
@@ -183,8 +293,9 @@ class MainActivity : Activity() {
             Toast.makeText(this, "पहले नीचे से माइक की अनुमति दीजिए", Toast.LENGTH_LONG).show()
             return
         }
-        if (prefs.apiKey.isBlank()) {
-            Toast.makeText(this, "पहले Gemini API key डालकर सेव कीजिए", Toast.LENGTH_LONG).show()
+        if (!Models.ready(this, Models.code(prefs.language))) {
+            Toast.makeText(this, "पहले आवाज़ का मॉडल डाउनलोड कीजिए", Toast.LENGTH_LONG).show()
+            return
         }
         ContextCompat.startForegroundService(this, Intent(this, NainaService::class.java).setAction(action))
         ui.postDelayed({ refresh() }, 400)

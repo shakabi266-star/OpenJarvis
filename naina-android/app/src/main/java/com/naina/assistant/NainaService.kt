@@ -9,20 +9,19 @@ import android.app.Service
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
-import android.os.Bundle
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import android.speech.RecognitionListener
-import android.speech.RecognizerIntent
-import android.speech.SpeechRecognizer
+import android.os.SystemClock
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import java.util.concurrent.Executors
 
 /**
- * Foreground service: listens for "Naina", runs the command through the AI agent and speaks the reply.
- * The mic is only used while this service is running and the persistent notification is showing.
+ * Foreground service. Keeps ONE microphone stream open, hears you offline, understands the
+ * everyday commands locally and only asks the AI (API) for things it cannot work out itself.
  */
 class NainaService : Service() {
 
@@ -34,27 +33,31 @@ class NainaService : Service() {
         private const val CHANNEL = "naina"
         private const val NOTIF_ID = 1
 
+        /** After the wake word or a command, Naina keeps listening this long without needing "Naina" again. */
+        private const val ACTIVE_WINDOW_MS = 12000L
+
         @Volatile
         var running = false
     }
 
-    private enum class Mode { IDLE, WAKE, COMMAND, BUSY }
-
     private val main = Handler(Looper.getMainLooper())
-    private val worker = Executors.newSingleThreadExecutor()
+    private var worker = Executors.newSingleThreadExecutor()
     private lateinit var prefs: Prefs
     private lateinit var speaker: Speaker
     private lateinit var agent: Agent
-    private var recognizer: SpeechRecognizer? = null
+    private lateinit var phone: PhoneController
+    private var voice: VoiceEngine? = null
 
     @Volatile
-    private var mode = Mode.IDLE
+    private var busy = false
+
+    @Volatile
+    private var activeUntil = 0L
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val action = intent?.action
-        when (action) {
+        when (intent?.action) {
             ACTION_START, ACTION_LISTEN_ONCE -> {
                 if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
                     != PackageManager.PERMISSION_GRANTED
@@ -64,19 +67,12 @@ class NainaService : Service() {
                     return START_NOT_STICKY
                 }
                 startAsForeground("सुन रही हूँ… \"नैना\" बोलिए")
-                if (!this::agent.isInitialized) {
-                    prefs = Prefs(this)
-                    speaker = Speaker(this, prefs.language)
-                    agent = Agent(Brain(prefs), PhoneController(this))
-                    NainaLog.add("Naina चालू")
+                if (!running) boot()
+                if (intent?.action == ACTION_LISTEN_ONCE) {
+                    activeUntil = SystemClock.elapsedRealtime() + ACTIVE_WINDOW_MS
+                    NainaLog.add("बोलिए, मैं सुन रही हूँ")
+                    beep()
                 }
-                running = true
-                if (action == ACTION_LISTEN_ONCE) {
-                    mode = Mode.COMMAND
-                } else {
-                    mode = if (prefs.wakeWord) Mode.WAKE else Mode.IDLE
-                }
-                startListening()
             }
             ACTION_CANCEL -> {
                 if (running) {
@@ -84,12 +80,8 @@ class NainaService : Service() {
                     speaker.stop()
                 }
             }
-            ACTION_STOP -> {
-                shutdown()
-            }
-            else -> {
-                if (!running) stopSelf()
-            }
+            ACTION_STOP -> shutdown()
+            else -> if (!running) stopSelf()
         }
         return START_NOT_STICKY
     }
@@ -101,13 +93,38 @@ class NainaService : Service() {
 
     // ------------------------------------------------------------ lifecycle
 
+    private fun boot() {
+        prefs = Prefs(this)
+        val code = Models.code(prefs.language)
+        if (!Models.ready(this, code)) {
+            NainaLog.add("आवाज़ का मॉडल डाउनलोड नहीं हुआ - Naina ऐप में 'मॉडल डाउनलोड करो' दबाइए")
+            stopSelf()
+            return
+        }
+        if (worker.isShutdown) worker = Executors.newSingleThreadExecutor()
+        speaker = Speaker(this, prefs.language)
+        phone = PhoneController(this)
+        agent = Agent(Brain(prefs), phone)
+        busy = false
+        activeUntil = 0L
+        running = true
+
+        voice = VoiceEngine(
+            Models.dir(this, code).absolutePath,
+            onText = { text -> main.post { onHeard(text) } },
+            onState = { s ->
+                if (s == "READY") NainaLog.add("तैयार हूँ - \"नैना\" बोलिए")
+                else NainaLog.add(s)
+            }
+        ).also { it.start() }
+    }
+
     private fun shutdown() {
         val wasRunning = running
         running = false
-        mode = Mode.IDLE
         main.removeCallbacksAndMessages(null)
-        recognizer?.destroy()
-        recognizer = null
+        voice?.stop()
+        voice = null
         if (this::agent.isInitialized) {
             agent.cancelled = true
             speaker.shutdown()
@@ -145,129 +162,111 @@ class NainaService : Service() {
         ServiceCompat.startForeground(this, NOTIF_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
     }
 
-    // ------------------------------------------------------------ listening
+    // ------------------------------------------------------------ hearing
 
-    private fun startListening() {
-        main.post {
-            if (!running || mode == Mode.BUSY || mode == Mode.IDLE) return@post
-            if (!SpeechRecognizer.isRecognitionAvailable(this)) {
-                NainaLog.add("इस फ़ोन में speech recognition (Google app) नहीं मिला")
-                return@post
-            }
-            recognizer?.destroy()
-            val r = SpeechRecognizer.createSpeechRecognizer(this)
-            r.setRecognitionListener(listener)
-            recognizer = r
-            val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, prefs.language)
-                .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
-                .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, packageName)
-            r.startListening(i)
+    private fun beep() {
+        try {
+            ToneGenerator(AudioManager.STREAM_MUSIC, 60).startTone(ToneGenerator.TONE_PROP_ACK, 120)
+        } catch (_: Exception) {
         }
     }
 
-    private fun restartListening(delayMs: Long) {
-        main.postDelayed({ startListening() }, delayMs)
-    }
-
-    private val listener = object : RecognitionListener {
-        override fun onReadyForSpeech(params: Bundle?) {}
-        override fun onBeginningOfSpeech() {}
-        override fun onRmsChanged(rmsdB: Float) {}
-        override fun onBufferReceived(buffer: ByteArray?) {}
-        override fun onEndOfSpeech() {}
-        override fun onPartialResults(partialResults: Bundle?) {}
-        override fun onEvent(eventType: Int, params: Bundle?) {}
-
-        override fun onError(error: Int) {
-            handleError(error)
-        }
-
-        override fun onResults(results: Bundle?) {
-            val list = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION) ?: arrayListOf()
-            handleResults(list)
-        }
-    }
-
-    private fun idleMode(): Mode = if (prefs.wakeWord) Mode.WAKE else Mode.IDLE
-
-    private fun handleError(error: Int) {
-        if (!running || mode == Mode.BUSY) return
-        when (error) {
-            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> {
-                NainaLog.add("माइक की अनुमति नहीं है")
-                shutdown()
-            }
-            SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> restartListening(1200)
-            SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
-                if (mode == Mode.COMMAND) mode = idleMode()
-                if (mode == Mode.WAKE) restartListening(200)
-            }
-            else -> restartListening(1500)
-        }
-    }
-
-    private fun handleResults(list: List<String>) {
+    /** Runs on the main thread with each finished sentence the recogniser heard. */
+    private fun onHeard(text: String) {
         if (!running) return
-        val texts = list.map { it.trim() }.filter { it.isNotEmpty() }
-        if (texts.isEmpty()) {
-            restartListening(200)
+        val t = text.trim()
+        if (t.length < 2) return
+
+        // While a task is running, only "stop"/"रुको" is accepted.
+        if (busy) {
+            val p = CommandParser.parse(t)
+            if (p != null && p.cancel) {
+                agent.cancelled = true
+                speaker.stop()
+            }
             return
         }
-        when (mode) {
-            Mode.WAKE -> {
-                for (t in texts) {
-                    val cmd = WakeWord.extract(t) ?: continue
-                    if (cmd.isBlank()) prompt() else runCommand(cmd)
-                    return
-                }
-                restartListening(100)
-            }
-            Mode.COMMAND -> {
-                val t = texts[0]
-                val stripped = WakeWord.extract(t)?.takeIf { it.isNotBlank() }
-                runCommand(stripped ?: t)
-            }
-            else -> {}
+
+        val now = SystemClock.elapsedRealtime()
+        val awake = !prefs.wakeWord || now < activeUntil
+        val afterWake = WakeWord.extract(t)
+
+        val cmd: String = when {
+            afterWake != null -> afterWake
+            awake -> t
+            else -> return // not for me
         }
+
+        if (cmd.isBlank()) {
+            // only the name was said
+            activeUntil = now + ACTIVE_WINDOW_MS
+            NainaLog.add("(नैना सुन रही है…)")
+            beep()
+            return
+        }
+        handle(cmd)
     }
 
     // ------------------------------------------------------------ doing things
 
-    private fun prompt() {
-        mode = Mode.BUSY
-        recognizer?.cancel()
-        worker.execute {
-            speaker.speakBlocking("जी, बोलिए")
-            main.post {
-                if (running) {
-                    mode = Mode.COMMAND
-                    startListening()
-                }
-            }
-        }
-    }
-
-    private fun runCommand(cmd: String) {
-        mode = Mode.BUSY
-        recognizer?.cancel()
+    private fun handle(cmd: String) {
+        busy = true
+        voice?.pause()
         NainaLog.add("आप: $cmd")
+        val speak: (String) -> Unit = { say ->
+            NainaLog.add("नैना: $say")
+            speaker.speakBlocking(say)
+        }
         worker.execute {
             try {
-                agent.run(cmd) { say ->
-                    NainaLog.add("नैना: $say")
-                    speaker.speakBlocking(say)
+                agent.cancelled = false
+                val local = CommandParser.parse(cmd)
+                when {
+                    local != null -> runLocal(local, speak)
+                    prefs.apiKey.isNotBlank() -> agent.run(cmd, speak)
+                    else -> speak("यह मुझे समझ नहीं आया। ऐप में API key डालेंगे तो मैं और काम कर पाऊँगी।")
                 }
             } catch (e: Exception) {
                 NainaLog.add("गड़बड़: ${e.message}")
             }
             main.post {
+                busy = false
                 if (running) {
-                    mode = idleMode()
-                    if (mode == Mode.WAKE) startListening()
+                    activeUntil = SystemClock.elapsedRealtime() + ACTIVE_WINDOW_MS
+                    voice?.resume()
                 }
             }
         }
+    }
+
+    private fun runLocal(r: CommandParser.Result, speak: (String) -> Unit) {
+        if (r.cancel) {
+            speak(r.say)
+            return
+        }
+        var firstResult = ""
+        var failed: String? = null
+        for ((i, a) in r.actions.withIndex()) {
+            val res = phone.execute(a)
+            NainaLog.add("• ${a.optString("type")}: $res")
+            if (i == 0) firstResult = res
+            if (!res.startsWith("ok") && !r.speakResult && failed == null) failed = res
+            if (i < r.actions.size - 1) Thread.sleep(700)
+        }
+        val say = when {
+            failed != null -> failureText(failed)
+            r.speakResult -> r.say.replace("%s", firstResult.removePrefix("ok").trim())
+            else -> r.say
+        }
+        speak(say)
+    }
+
+    private fun failureText(res: String): String = when {
+        res.contains("Accessibility") -> "पहले Naina ऐप में Accessibility चालू कीजिए"
+        res.contains("अनुमति") -> res
+        res.contains("app not found") -> "यह ऐप मुझे फ़ोन में नहीं मिला"
+        res.contains("contact not found") -> "यह नाम contacts में नहीं मिला"
+        res.contains("not found") -> "स्क्रीन पर यह नहीं दिखा"
+        else -> "यह काम नहीं हो पाया"
     }
 }

@@ -64,10 +64,12 @@ class Agent(private val brain: Brain, private val phone: PhoneController) {
     private fun friendly(e: Exception): String {
         val m = e.message ?: ""
         return when {
-            m.contains("API key") -> "पहले ऐप में API key डालिए"
+            m.contains("नहीं डाली") -> "पहले ऐप में API key डालिए"
             m.contains("Unable to resolve host") || m.contains("UnknownHost") || m.contains("timeout", true) ->
                 "इंटरनेट नहीं चल रहा"
-            m.contains("API error 400") || m.contains("API error 403") -> "API key या मॉडल का नाम ठीक नहीं है"
+            m.contains("API error 401") || m.contains("API error 403") -> "API key ग़लत है या चालू नहीं है"
+            m.contains("API error 404") -> "मॉडल का नाम ग़लत है"
+            m.contains("API error 400") -> "API ने रिक्वेस्ट मना कर दी, मॉडल का नाम जाँचिए"
             m.contains("API error 429") -> "AI की लिमिट पूरी हो गई, थोड़ी देर बाद कोशिश कीजिए"
             else -> "AI से जवाब नहीं मिला"
         }

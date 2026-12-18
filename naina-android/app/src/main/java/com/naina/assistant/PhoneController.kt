@@ -122,11 +122,16 @@ class PhoneController(private val ctx: Context) {
         val pm = ctx.packageManager
         val main = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val apps = pm.queryIntentActivities(main, 0)
-        val q = name.trim().lowercase()
-        if (q.isEmpty()) return "no app name"
-        val best = apps.firstOrNull { it.loadLabel(pm).toString().lowercase() == q }
-            ?: apps.firstOrNull { it.loadLabel(pm).toString().lowercase().contains(q) }
-            ?: return "app not found: $name"
+        // "Gallery|Photos" means: try each alternative name in turn
+        val options = name.split('|').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
+        if (options.isEmpty()) return "no app name"
+        var best: android.content.pm.ResolveInfo? = null
+        for (q in options) {
+            best = apps.firstOrNull { it.loadLabel(pm).toString().lowercase() == q }
+                ?: apps.firstOrNull { it.loadLabel(pm).toString().lowercase().contains(q) }
+            if (best != null) break
+        }
+        if (best == null) return "app not found: $name"
         val i = pm.getLaunchIntentForPackage(best.activityInfo.packageName) ?: return "cannot launch $name"
         launch(i)
         return "ok opened ${best.loadLabel(pm)}"
