@@ -324,7 +324,7 @@ class MainActivity : Activity() {
         )
         list.add(
             Perm(
-                "दूसरे ऐप्स के ऊपर", "पीछे से ऐप खोलने के लिए",
+                "दूसरे ऐप्स के ऊपर", "नैना का तैरता लोगो दिखाने के लिए (खींचकर कहीं भी रखें, दबाकर बोलें)",
                 { Settings.canDrawOverlays(this) },
                 {
                     startActivity(

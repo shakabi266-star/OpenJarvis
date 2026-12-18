@@ -28,6 +28,15 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("wakeWord", true)
         set(v) { sp.edit().putBoolean("wakeWord", v).apply() }
 
+    /** Where the floating logo was left (screen pixels); -1 = not moved yet. */
+    var bubbleX: Int
+        get() = sp.getInt("bubbleX", -1)
+        set(v) { sp.edit().putInt("bubbleX", v).apply() }
+
+    var bubbleY: Int
+        get() = sp.getInt("bubbleY", -1)
+        set(v) { sp.edit().putInt("bubbleY", v).apply() }
+
     companion object {
         fun defaultModel(provider: String) =
             if (provider == "gemini") "gemini-2.5-flash" else "llama-3.3-70b-versatile"

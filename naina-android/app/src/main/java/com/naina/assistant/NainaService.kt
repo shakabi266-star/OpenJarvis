@@ -47,6 +47,8 @@ class NainaService : Service() {
     private lateinit var agent: Agent
     private lateinit var phone: PhoneController
     private var voice: VoiceEngine? = null
+    private var bubble: BubbleOverlay? = null
+    private val toIdle = Runnable { bubble?.setState(BubbleOverlay.State.IDLE) }
 
     @Volatile
     private var busy = false
@@ -68,11 +70,7 @@ class NainaService : Service() {
                 }
                 startAsForeground("सुन रही हूँ… \"नैना\" बोलिए")
                 if (!running) boot()
-                if (intent?.action == ACTION_LISTEN_ONCE) {
-                    activeUntil = SystemClock.elapsedRealtime() + ACTIVE_WINDOW_MS
-                    NainaLog.add("बोलिए, मैं सुन रही हूँ")
-                    beep()
-                }
+                if (intent?.action == ACTION_LISTEN_ONCE && running) listenNow()
             }
             ACTION_CANCEL -> {
                 if (running) {
@@ -117,6 +115,10 @@ class NainaService : Service() {
                 else NainaLog.add(s)
             }
         ).also { it.start() }
+
+        val b = BubbleOverlay(this, prefs) { main.post { if (running && !busy) listenNow() } }
+        bubble = b
+        if (!b.show()) NainaLog.add("तैरता लोगो नहीं दिखा - ऐप में 'दूसरे ऐप्स के ऊपर' अनुमति दीजिए")
     }
 
     private fun shutdown() {
@@ -125,6 +127,8 @@ class NainaService : Service() {
         main.removeCallbacksAndMessages(null)
         voice?.stop()
         voice = null
+        bubble?.hide()
+        bubble = null
         if (this::agent.isInitialized) {
             agent.cancelled = true
             speaker.shutdown()
@@ -171,6 +175,20 @@ class NainaService : Service() {
         }
     }
 
+    /** Naina is now ready for a command (after "Naina" or a tap on the logo). */
+    private fun listenNow() {
+        activeUntil = SystemClock.elapsedRealtime() + ACTIVE_WINDOW_MS
+        NainaLog.add("बोलिए, मैं सुन रही हूँ")
+        beep()
+        setListening()
+    }
+
+    private fun setListening() {
+        bubble?.setState(BubbleOverlay.State.LISTENING)
+        main.removeCallbacks(toIdle)
+        main.postDelayed(toIdle, ACTIVE_WINDOW_MS)
+    }
+
     /** Runs on the main thread with each finished sentence the recogniser heard. */
     private fun onHeard(text: String) {
         if (!running) return
@@ -199,9 +217,7 @@ class NainaService : Service() {
 
         if (cmd.isBlank()) {
             // only the name was said
-            activeUntil = now + ACTIVE_WINDOW_MS
-            NainaLog.add("(नैना सुन रही है…)")
-            beep()
+            listenNow()
             return
         }
         handle(cmd)
@@ -215,6 +231,7 @@ class NainaService : Service() {
         NainaLog.add("आप: $cmd")
         val speak: (String) -> Unit = { say ->
             NainaLog.add("नैना: $say")
+            bubble?.setState(BubbleOverlay.State.SPEAKING)
             speaker.speakBlocking(say)
         }
         worker.execute {
@@ -234,6 +251,7 @@ class NainaService : Service() {
                 if (running) {
                     activeUntil = SystemClock.elapsedRealtime() + ACTIVE_WINDOW_MS
                     voice?.resume()
+                    setListening()
                 }
             }
         }

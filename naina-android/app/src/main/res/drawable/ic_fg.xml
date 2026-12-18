@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- the eye -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,54 C38,38 70,38 84,54 C70,70 38,70 24,54 Z"
+        android:strokeColor="#A78BFA"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.4" />
+    <!-- glow behind the pupil -->
+    <path
+        android:fillColor="#40A78BFA"
+        android:pathData="M54,54m-14,0a14,14 0 1,0 28,0a14,14 0 1,0 -28,0" />
+    <!-- the pupil -->
+    <path
+        android:fillColor="#C4B5FD"
+        android:pathData="M54,54m-9,0a9,9 0 1,0 18,0a9,9 0 1,0 -18,0" />
+    <path
+        android:fillColor="#F472B6"
+        android:pathData="M57,58m-5,0a5,5 0 1,0 10,0a5,5 0 1,0 -10,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51,50m-3,0a3,3 0 1,0 6,0a3,3 0 1,0 -6,0" />
+</vector>

@@ -135,7 +135,25 @@ object CommandParser {
         listOf("टॉर्च ऐप", "torch app") to "Flashlight"
     )
 
-    private fun appLabel(spoken: String): String? {
+    private fun lev(a: String, b: String): Int {
+        var prev = IntArray(b.length + 1) { it }
+        for (i in 1..a.length) {
+            val cur = IntArray(b.length + 1)
+            cur[0] = i
+            for (j in 1..b.length) {
+                val cost = if (a[i - 1] == b[j - 1]) 0 else 1
+                cur[j] = minOf(cur[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost)
+            }
+            prev = cur
+        }
+        return prev[b.length]
+    }
+
+    /**
+     * @param fuzzy also accept a name that the recogniser heard slightly wrong
+     *              (e.g. "क्रूम" for "क्रोम"). Only used after "खोलो/open".
+     */
+    private fun appLabel(spoken: String, fuzzy: Boolean = false): String? {
         val s = spoken.trim()
         if (s.isEmpty()) return null
         // longest alias first so "गूगल पे" beats "गूगल"
@@ -148,7 +166,29 @@ object CommandParser {
                 }
             }
         }
-        return best?.second
+        if (best != null) return best.second
+        if (!fuzzy) return null
+
+        // closest known name, trying the whole phrase and each single word
+        val candidates = listOf(s) + tokens(s)
+        var bestDist = Int.MAX_VALUE
+        var bestLabel: String? = null
+        for (c in candidates) {
+            if (c.length < 3) continue
+            for ((aliases, label) in apps) {
+                for (a in aliases) {
+                    val na = norm(a)
+                    if (na.length < 3) continue
+                    val dist = lev(c, na)
+                    val limit = maxOf(1, minOf(c.length, na.length) / 4)
+                    if (dist <= limit && dist < bestDist) {
+                        bestDist = dist
+                        bestLabel = label
+                    }
+                }
+            }
+        }
+        return bestLabel
     }
 
     // ------------------------------------------------------------------ main entry
@@ -308,7 +348,7 @@ object CommandParser {
         if (has(t, "खोल", "ओपन", "open", "चालू", "शुरू", "चला", "launch", "start", "लगाओ")) {
             val name = strip(t)
             if (name.isNotEmpty()) {
-                val label = appLabel(name)
+                val label = appLabel(name, fuzzy = true)
                 if (label != null) return one("ठीक है", act("open_app", "name" to label))
                 // Latin-script name that is not in our list: try it as spoken
                 if (name.all { it.code < 128 || it == ' ' }) return one("ठीक है", act("open_app", "name" to name))
