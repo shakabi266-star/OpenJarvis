@@ -57,6 +57,8 @@ class NainaService : Service() {
     private var bubble: BubbleOverlay? = null
     private val toIdle = Runnable { bubble?.setState(BubbleOverlay.State.IDLE) }
 
+    private val hearer = Executors.newSingleThreadExecutor()
+
     @Volatile
     private var busy = false
 
@@ -116,7 +118,7 @@ class NainaService : Service() {
 
         voice = VoiceEngine(
             Models.dir(this, code).absolutePath,
-            onText = { text -> main.post { onHeard(text) } },
+            onText = { text, pcm -> main.post { onSpeech(text, pcm) } },
             onState = { s ->
                 if (s == "READY") {
                     NainaLog.add("तैयार हूँ - सीधे बोलिए")
@@ -145,6 +147,7 @@ class NainaService : Service() {
         }
         if (wasRunning) NainaLog.add("Naina बंद")
         worker.shutdownNow()
+        hearer.shutdownNow()
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -200,6 +203,25 @@ class NainaService : Service() {
         bubble?.setState(BubbleOverlay.State.LISTENING)
         main.removeCallbacks(toIdle)
         main.postDelayed(toIdle, ACTIVE_WINDOW_MS)
+    }
+
+    /**
+     * Each sentence arrives first as the small offline recogniser's text. While Naina is awake (or the wake
+     * word was heard) and Whisper is enabled, the same audio is re-heard online and that better text is used.
+     */
+    private fun onSpeech(text: String, pcm: ShortArray) {
+        if (!running) return
+        val key = prefs.groqKey
+        val wanted = prefs.cloudHearing && key.isNotBlank() && !busy &&
+            (SystemClock.elapsedRealtime() < activeUntil || !prefs.wakeWord || WakeWord.extract(text) != null)
+        if (!wanted) {
+            onHeard(text)
+            return
+        }
+        hearer.execute {
+            val better = Whisper.transcribe(pcm, key, prefs.language)
+            main.post { onHeard(better ?: text) }
+        }
     }
 
     /** Runs on the main thread with each finished sentence the recogniser heard. */

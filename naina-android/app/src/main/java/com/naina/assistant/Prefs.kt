@@ -33,6 +33,16 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("screenVision", false)
         set(v) { sp.edit().putBoolean("screenVision", v).apply() }
 
+    /** Groq key used for Whisper hearing (kept separately so it works even when Gemini is the chat AI). */
+    var groqKey: String
+        get() = sp.getString("key_groq", "") ?: ""
+        set(v) { sp.edit().putString("key_groq", v.trim()).apply() }
+
+    /** true = while awake, each sentence is re-heard by Whisper online (much more accurate). */
+    var cloudHearing: Boolean
+        get() = sp.getBoolean("cloudHearing", true)
+        set(v) { sp.edit().putBoolean("cloudHearing", v).apply() }
+
     /** Where the floating logo was left (screen pixels); -1 = not moved yet. */
     var bubbleX: Int
         get() = sp.getInt("bubbleX", -1)

@@ -69,6 +69,7 @@ class MainActivity : Activity() {
     private lateinit var providerBtn: Button
     private lateinit var keyEdit: EditText
     private lateinit var modelEdit: EditText
+    private lateinit var groqEdit: EditText
     private val rows = ArrayList<Pair<Perm, TextView>>()
 
     @Volatile
@@ -331,6 +332,38 @@ class MainActivity : Activity() {
         wake.setOnCheckedChangeListener { _, checked -> prefs.wakeWord = checked }
         c.addView(wake)
         c.addView(label("एक बार \"नैना\" कहने (या ऐप में माइक चालू करने) के बाद वह 10 मिनट तक सीधे सुनती रहेगी। रोकने के लिए \"सो जाओ\" बोलिए। तैरता लोगो खींचकर कहीं भी रखिए, दबाकर बोलिए।", 13f, false))
+
+        c.addView(heading("ऑनलाइन सुनना (ज़्यादा सटीक)"))
+        val cloud = Switch(this)
+        cloud.text = "जागी होने पर हर वाक्य Whisper (Groq) से दोबारा सुनो"
+        cloud.setTextColor(TEXT)
+        cloud.textSize = 14f
+        cloud.isChecked = prefs.cloudHearing
+        cloud.setOnCheckedChangeListener { _, checked -> prefs.cloudHearing = checked }
+        c.addView(cloud)
+        c.addView(
+            label(
+                "ऑफ़लाइन मॉडल छोटा है और हिन्दी में अक्सर ग़लत सुनता है। यह स्विच चालू होने पर, नैना के जागे रहते हुए, बोले गए वाक्य की आवाज़ " +
+                    "Groq की Whisper सेवा को भेजी जाती है, जो हिन्दी बहुत बेहतर समझती है। इंटरनेट न हो तो अपने आप ऑफ़लाइन सुनना चलता है। " +
+                    "सोते समय (\"नैना\" सुनने तक) कुछ नहीं भेजा जाता। Groq की मुफ़्त key console.groq.com/keys पर मिलती है।",
+                13f, false
+            )
+        )
+        groqEdit = EditText(this)
+        groqEdit.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+        groqEdit.hint = "Groq key (सुनने के लिए)"
+        groqEdit.setText(prefs.groqKey)
+        styleEdit(groqEdit)
+        groqEdit.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
+            override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                val v = s?.toString() ?: ""
+                prefs.groqKey = v
+                if (prefs.provider == "groq" && keyEdit.text.toString() != v) keyEdit.setText(v)
+            }
+        })
+        c.addView(groqEdit)
 
         c.addView(heading("स्क्रीन देखना"))
         val vision = Switch(this)

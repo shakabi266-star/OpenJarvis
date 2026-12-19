@@ -16,7 +16,7 @@ import org.vosk.Recognizer
  */
 class VoiceEngine(
     private val modelPath: String,
-    private val onText: (String) -> Unit,
+    private val onText: (String, ShortArray) -> Unit,
     private val onState: (String) -> Unit
 ) {
     @Volatile
@@ -80,17 +80,42 @@ class VoiceEngine(
             onState("READY")
 
             val buf = ShortArray(1600) // 100 ms
+            val utt = ArrayList<ShortArray>() // audio of the sentence being spoken (plus a little lead-in)
+            var inSpeech = false
             while (!stopped) {
                 val n = ar.read(buf, 0, buf.size)
                 if (n <= 0) continue
-                if (paused) continue
+                if (paused) {
+                    utt.clear()
+                    inSpeech = false
+                    continue
+                }
                 if (needReset) {
                     rec.reset()
+                    utt.clear()
+                    inSpeech = false
                     needReset = false
                 }
+                utt.add(buf.copyOf(n))
                 if (rec.acceptWaveForm(buf, n)) {
                     val text = JSONObject(rec.result).optString("text", "").trim()
-                    if (text.isNotEmpty()) onText(text)
+                    if (text.isNotEmpty()) {
+                        val total = utt.sumOf { it.size }
+                        val pcm = ShortArray(total)
+                        var o = 0
+                        for (c in utt) { System.arraycopy(c, 0, pcm, o, c.size); o += c.size }
+                        onText(text, pcm)
+                    }
+                    utt.clear()
+                    inSpeech = false
+                } else {
+                    if (!inSpeech) {
+                        val partial = JSONObject(rec.partialResult).optString("partial", "")
+                        if (partial.isNotEmpty()) inSpeech = true
+                    }
+                    // keep only 0.6 s of silence before speech starts; cap one sentence at 25 s
+                    if (!inSpeech) while (utt.size > 6) utt.removeAt(0)
+                    if (utt.size > 250) utt.removeAt(0)
                 }
             }
         } catch (e: Throwable) {
