@@ -758,7 +758,7 @@ class MainActivity : Activity() {
         val list = ArrayList<Perm>()
         list.add(runtimePerm(L.t("माइक", "Microphone"), L.t("आवाज़ सुनने के लिए (ज़रूरी)", "To hear your voice (required)"), Manifest.permission.RECORD_AUDIO, 1))
         if (Build.VERSION.SDK_INT >= 33) {
-            list.add(runtimePerm(L.t("सूचनाएँ", "Notifications"), L.t("चालू होने की सूचना दिखाने के लिए", "To show the "Naina is on" notice"), Manifest.permission.POST_NOTIFICATIONS, 2))
+            list.add(runtimePerm(L.t("सूचनाएँ", "Notifications"), L.t("चालू होने की सूचना दिखाने के लिए", "To show the Naina-is-on notice"), Manifest.permission.POST_NOTIFICATIONS, 2))
         }
         list.add(runtimePerm(L.t("फ़ोन कॉल", "Phone calls"), L.t("कॉल करने के लिए", "To make calls"), Manifest.permission.CALL_PHONE, 3))
         list.add(runtimePerm("SMS", L.t("मैसेज भेजने के लिए", "To send messages"), Manifest.permission.SEND_SMS, 4))
