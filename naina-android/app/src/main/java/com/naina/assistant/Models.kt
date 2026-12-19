@@ -11,12 +11,30 @@ object Models {
 
     fun code(langTag: String) = if (langTag.startsWith("hi")) "hi" else "en"
 
+    /** Id of the big, much more accurate model for a language, e.g. "hi-big". */
+    fun big(code: String) = "$code-big"
+
+    fun isBig(id: String) = id.endsWith("-big")
+
     fun url(code: String) = when (code) {
         "hi" -> "https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip"
+        "hi-big" -> "https://alphacephei.com/vosk/models/vosk-model-hi-0.22.zip"
+        "en-big" -> "https://alphacephei.com/vosk/models/vosk-model-en-in-0.5.zip"
         else -> "https://alphacephei.com/vosk/models/vosk-model-small-en-in-0.4.zip"
     }
 
-    fun sizeMb(code: String) = if (code == "hi") 42 else 36
+    fun sizeMb(code: String) = when (code) {
+        "hi" -> 42
+        "hi-big" -> 1500
+        "en-big" -> 1000
+        else -> 36
+    }
+
+    /** The model Naina listens with: the big one if you chose it and it is installed, else the small one. */
+    fun active(ctx: Context, prefs: Prefs): String {
+        val code = code(prefs.language)
+        return if (prefs.bigModel && ready(ctx, big(code))) big(code) else code
+    }
 
     fun dir(ctx: Context, code: String) = File(ctx.filesDir, "vosk-$code")
 
@@ -24,7 +42,11 @@ object Models {
 
     /** Blocking. Call from a background thread. Throws on failure. */
     fun download(ctx: Context, code: String, onProgress: (Int) -> Unit) {
-        val zip = File(ctx.cacheDir, "vosk-$code.zip")
+        val need = sizeMb(code) * 2L * 1024 * 1024 + 200L * 1024 * 1024
+        if (ctx.filesDir.usableSpace < need) {
+            throw RuntimeException("फ़ोन में जगह कम है, कम से कम ${need / 1024 / 1024} MB खाली चाहिए")
+        }
+        val zip = File(ctx.filesDir, "vosk-$code.zip")
         val tmp = File(ctx.filesDir, "vosk-$code.tmp")
         tmp.deleteRecursively()
         zip.delete()
@@ -32,7 +54,7 @@ object Models {
         val conn = URL(url(code)).openConnection() as HttpURLConnection
         try {
             conn.connectTimeout = 20000
-            conn.readTimeout = 30000
+            conn.readTimeout = 60000
             conn.instanceFollowRedirects = true
             if (conn.responseCode !in 200..299) throw RuntimeException("मॉडल डाउनलोड नहीं हुआ (HTTP ${conn.responseCode})")
             val total = conn.contentLengthLong

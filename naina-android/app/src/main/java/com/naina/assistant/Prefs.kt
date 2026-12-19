@@ -33,6 +33,21 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("screenVision", false)
         set(v) { sp.edit().putBoolean("screenVision", v).apply() }
 
+    /** true = listen with the big offline model (if installed). */
+    var bigModel: Boolean
+        get() = sp.getBoolean("bigModel", true)
+        set(v) { sp.edit().putBoolean("bigModel", v).apply() }
+
+    /** Set while the big model is loading; still set at next start = the phone ran out of memory. */
+    var bigLoading: Boolean
+        get() = sp.getBoolean("bigLoading", false)
+        set(v) { sp.edit().putBoolean("bigLoading", v).apply() }
+
+    /** Language of the app screens ("hi" or "en"); separate from the speaking/listening language. */
+    var uiLang: String
+        get() = sp.getString("uiLang", "hi") ?: "hi"
+        set(v) { sp.edit().putString("uiLang", v).apply() }
+
     /** Groq key used for Whisper hearing (kept separately so it works even when Gemini is the chat AI). */
     var groqKey: String
         get() = sp.getString("key_groq", "") ?: ""

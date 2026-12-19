@@ -102,11 +102,21 @@ class NainaService : Service() {
 
     private fun boot() {
         prefs = Prefs(this)
-        val code = Models.code(prefs.language)
+        if (prefs.bigLoading) {
+            // the last start never finished loading the big model: the phone ran out of memory
+            prefs.bigLoading = false
+            prefs.bigModel = false
+            NainaLog.add("तगड़ा मॉडल इस फ़ोन की मेमोरी में नहीं चल पाया, छोटे मॉडल पर लौट रही हूँ")
+        }
+        val code = Models.active(this, prefs).let { if (Models.ready(this, it)) it else Models.code(prefs.language) }
         if (!Models.ready(this, code)) {
             NainaLog.add("आवाज़ का मॉडल डाउनलोड नहीं हुआ - Naina ऐप में 'मॉडल डाउनलोड करो' दबाइए")
             stopSelf()
             return
+        }
+        if (Models.isBig(code)) {
+            prefs.bigLoading = true
+            NainaLog.add("तगड़ा मॉडल लोड हो रहा है, इसमें आधा मिनट तक लग सकता है…")
         }
         if (worker.isShutdown) worker = Executors.newSingleThreadExecutor()
         speaker = Speaker(this, prefs.language)
@@ -121,6 +131,7 @@ class NainaService : Service() {
             onText = { text, pcm -> main.post { onSpeech(text, pcm) } },
             onState = { s ->
                 if (s == "READY") {
+                    prefs.bigLoading = false
                     NainaLog.add("तैयार हूँ - सीधे बोलिए")
                     main.post { if (running) setListening() }
                 }

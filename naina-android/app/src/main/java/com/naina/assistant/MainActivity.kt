@@ -72,14 +72,24 @@ class MainActivity : Activity() {
     private lateinit var groqEdit: EditText
     private val rows = ArrayList<Pair<Perm, TextView>>()
 
+    private lateinit var bigView: TextView
+    private lateinit var bigBtn: Button
+    private lateinit var bigUseBtn: Button
+    private lateinit var uiLangBtn: Button
+
     @Volatile
-    private var downloading = false
+    private var downloadingId: String? = null
+
+    private val downloading get() = downloadingId != null
 
     @Volatile
     private var dlPercent = 0
 
     @Volatile
     private var dlError: String? = null
+
+    @Volatile
+    private var dlErrorId: String? = null
 
     private class Perm(
         val label: String,
@@ -106,6 +116,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
+        L.en = prefs.uiLang == "en"
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         window.statusBarColor = BG
         window.navigationBarColor = BG
@@ -143,11 +154,11 @@ class MainActivity : Activity() {
         menu.textSize = 24f
         menu.setTextColor(TEXT)
         menu.gravity = Gravity.CENTER
-        menu.contentDescription = "मेन्यू खोलें"
+        menu.contentDescription = L.t("मेन्यू खोलें", "Open menu")
         menu.setOnClickListener { openDrawer() }
         bar.addView(menu, LinearLayout.LayoutParams(dp(48), dp(56)))
         val title = TextView(this)
-        title.text = "नैना"
+        title.text = L.t("नैना", "Naina")
         title.textSize = 22f
         title.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         title.letterSpacing = 0.04f
@@ -175,7 +186,7 @@ class MainActivity : Activity() {
         val logo = EyeLogoView(this)
         emptyView.addView(logo, LinearLayout.LayoutParams(dp(96), dp(96)).also { it.bottomMargin = dp(18) })
         val big = TextView(this)
-        big.text = "नैना"
+        big.text = L.t("नैना", "Naina")
         big.textSize = 40f
         big.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         big.setTextColor(TEXT)
@@ -201,7 +212,7 @@ class MainActivity : Activity() {
         micBtn.text = "🎙"
         micBtn.textSize = 20f
         micBtn.gravity = Gravity.CENTER
-        micBtn.contentDescription = "नैना को सुनने के लिए चालू या बंद करें"
+        micBtn.contentDescription = L.t("नैना को सुनने के लिए चालू या बंद करें", "Turn Naina listening on or off")
         micBtn.setOnClickListener { toggleService() }
         bottom.addView(micBtn, LinearLayout.LayoutParams(dp(48), dp(48)))
 
@@ -211,7 +222,7 @@ class MainActivity : Activity() {
         pill.background = rounded(SOFT, 28).also { it.setStroke(dp(1), LINE) }
         pill.setPadding(dp(16), 0, dp(4), 0)
         input = EditText(this)
-        input.hint = "नैना से कुछ भी कहिए…"
+        input.hint = L.t("नैना से कुछ भी कहिए…", "Ask Naina anything…")
         input.setHintTextColor(MUTED)
         input.setTextColor(TEXT)
         input.textSize = 17f
@@ -235,7 +246,7 @@ class MainActivity : Activity() {
         sendBtn.text = "➤"
         sendBtn.textSize = 20f
         sendBtn.gravity = Gravity.CENTER
-        sendBtn.contentDescription = "भेजें"
+        sendBtn.contentDescription = L.t("भेजें", "Send")
         sendBtn.setOnClickListener { sendTyped() }
         pill.addView(sendBtn, LinearLayout.LayoutParams(dp(48), dp(48)))
         val pillLp = LinearLayout.LayoutParams(0, -2, 1f)
@@ -257,14 +268,14 @@ class MainActivity : Activity() {
         val head = LinearLayout(this)
         head.orientation = LinearLayout.HORIZONTAL
         head.gravity = Gravity.CENTER_VERTICAL
-        val t = label("सेटिंग", 24f, true)
+        val t = label(L.t("सेटिंग", "Settings"), 24f, true)
         head.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
         val close = TextView(this)
         close.text = "✕"
         close.textSize = 20f
         close.gravity = Gravity.CENTER
         close.setTextColor(TEXT)
-        close.contentDescription = "मेन्यू बंद करें"
+        close.contentDescription = L.t("मेन्यू बंद करें", "Close menu")
         close.setOnClickListener { closeDrawer() }
         head.addView(close, LinearLayout.LayoutParams(dp(44), dp(44)))
         c.addView(head)
@@ -272,17 +283,46 @@ class MainActivity : Activity() {
         statusView = label("", 14f, false)
         c.addView(statusView)
 
-        c.addView(heading("आवाज़ का मॉडल (एक बार)"))
+        c.addView(heading(L.t("आवाज़ का मॉडल (एक बार)", "Voice model (one time)")))
         c.addView(
             label(
-                "नैना आपकी आवाज़ फ़ोन पर ही समझती है, इंटरनेट या API के बिना। इसके लिए एक बार छोटा मॉडल डाउनलोड करना होगा।",
+                L.t("नैना आपकी आवाज़ फ़ोन पर ही समझती है, इंटरनेट या API के बिना। इसके लिए एक बार छोटा मॉडल डाउनलोड करना होगा।", "Naina understands your voice on the phone itself, with no internet or API. For this you download a small model once."),
                 13f, false
             )
         )
         modelView = label("", 14f, false)
         c.addView(modelView)
-        modelBtn = button("") { downloadModel() }
+        modelBtn = button("") { downloadModel(Models.code(prefs.language)) }
         c.addView(modelBtn)
+
+        c.addView(heading(L.t("तगड़ा मॉडल (ज़्यादा सटीक सुनना)", "Strong model (more accurate hearing)")))
+        c.addView(
+            label(
+                L.t("यह बड़ा ऑफ़लाइन मॉडल छोटे से कहीं कम ग़लतियाँ करता है, इंटरनेट के बिना भी। इसका साइज़ बड़ा है (हिन्दी करीब 1.5 GB), डाउनलोड के लिए वाई-फ़ाई और खाली जगह रखिए। ", "This big offline model makes far fewer mistakes than the small one, even without internet. It is large (Hindi is about 1.5 GB), so use Wi-Fi and keep free space. ") +
+                    L.t("चलाने में फ़ोन की काफ़ी RAM लगती है; अगर फ़ोन में न चल पाया तो नैना अपने आप छोटे मॉडल पर लौट आएगी।", "It needs a lot of phone RAM; if it cannot run on your phone, Naina automatically goes back to the small model."),
+                13f, false
+            )
+        )
+        bigView = label("", 14f, false)
+        c.addView(bigView)
+        bigBtn = button("") { downloadModel(Models.big(Models.code(prefs.language))) }
+        c.addView(bigBtn)
+        bigUseBtn = button("") {
+            prefs.bigModel = !prefs.bigModel
+            prefs.bigLoading = false
+            if (NainaService.running) {
+                startService(Intent(this, NainaService::class.java).setAction(NainaService.ACTION_STOP))
+            }
+            refresh()
+        }
+        c.addView(bigUseBtn)
+
+        c.addView(heading(L.t("भाषा", "Language")))
+        uiLangBtn = button("") {
+            prefs.uiLang = if (prefs.uiLang == "hi") "en" else "hi"
+            recreate()
+        }
+        c.addView(uiLangBtn)
         langBtn = button("") {
             prefs.language = if (prefs.language == "hi-IN") "en-IN" else "hi-IN"
             if (NainaService.running) {
@@ -292,8 +332,8 @@ class MainActivity : Activity() {
         }
         c.addView(langBtn)
 
-        c.addView(heading("अनुमतियाँ"))
-        c.addView(label("हर अनुमति आप खुद बटन दबाकर देंगे। अपने आप कुछ नहीं माँगा जाएगा।", 13f, false))
+        c.addView(heading(L.t("अनुमतियाँ", "Permissions")))
+        c.addView(label(L.t("हर अनुमति आप खुद बटन दबाकर देंगे। अपने आप कुछ नहीं माँगा जाएगा।", "You grant every permission yourself by tapping its button. Nothing is requested automatically."), 13f, false))
         for (p in perms()) {
             val row = LinearLayout(this)
             row.orientation = LinearLayout.HORIZONTAL
@@ -307,7 +347,7 @@ class MainActivity : Activity() {
             state.textSize = 18f
             state.setPadding(dp(8), 0, dp(8), 0)
             val b = Button(this)
-            b.text = "दें"
+            b.text = L.t("दें", "Give")
             b.isAllCaps = false
             b.setTextColor(Color.WHITE)
             b.stateListAnimator = null
@@ -321,21 +361,21 @@ class MainActivity : Activity() {
             c.addView(row)
             rows.add(Pair(p, state))
         }
-        c.addView(button("Accessibility 'Restricted settings' खुल नहीं रही? यहाँ दबाइए") { openAppDetails() })
+        c.addView(button(L.t("Accessibility 'Restricted settings' खुल नहीं रही? यहाँ दबाइए", "Accessibility 'Restricted settings' not opening? Tap here")) { openAppDetails() })
 
-        c.addView(heading("सुनना"))
+        c.addView(heading(L.t("सुनना", "Listening")))
         val wake = Switch(this)
-        wake.text = "\"नैना\" बोलने पर ही जागो (बंद करने पर जो सुनूँगी उसे कमांड मानूँगी)"
+        wake.text = L.t("\"नैना\" बोलने पर ही जागो (बंद करने पर जो सुनूँगी उसे कमांड मानूँगी)", "Wake only when I say \"Naina\" (when off, everything heard is treated as a command)")
         wake.setTextColor(TEXT)
         wake.textSize = 14f
         wake.isChecked = prefs.wakeWord
         wake.setOnCheckedChangeListener { _, checked -> prefs.wakeWord = checked }
         c.addView(wake)
-        c.addView(label("एक बार \"नैना\" कहने (या ऐप में माइक चालू करने) के बाद वह 10 मिनट तक सीधे सुनती रहेगी। रोकने के लिए \"सो जाओ\" बोलिए। तैरता लोगो खींचकर कहीं भी रखिए, दबाकर बोलिए।", 13f, false))
+        c.addView(label(L.t("एक बार \"नैना\" कहने (या ऐप में माइक चालू करने) के बाद वह 10 मिनट तक सीधे सुनती रहेगी। रोकने के लिए \"सो जाओ\" बोलिए। तैरता लोगो खींचकर कहीं भी रखिए, दबाकर बोलिए।", "After you say \"Naina\" once (or switch the mic on in the app) she keeps listening for 10 minutes. Say \"go to sleep\" to stop. Drag the floating logo anywhere and tap it to talk."), 13f, false))
 
-        c.addView(heading("ऑनलाइन सुनना (ज़्यादा सटीक)"))
+        c.addView(heading(L.t("ऑनलाइन सुनना (ज़्यादा सटीक)", "Online hearing (more accurate)")))
         val cloud = Switch(this)
-        cloud.text = "जागी होने पर हर वाक्य Whisper (Groq) से दोबारा सुनो"
+        cloud.text = L.t("जागी होने पर हर वाक्य Whisper (Groq) से दोबारा सुनो", "While awake, re-hear every sentence with Whisper (Groq)")
         cloud.setTextColor(TEXT)
         cloud.textSize = 14f
         cloud.isChecked = prefs.cloudHearing
@@ -343,15 +383,15 @@ class MainActivity : Activity() {
         c.addView(cloud)
         c.addView(
             label(
-                "ऑफ़लाइन मॉडल छोटा है और हिन्दी में अक्सर ग़लत सुनता है। यह स्विच चालू होने पर, नैना के जागे रहते हुए, बोले गए वाक्य की आवाज़ " +
-                    "Groq की Whisper सेवा को भेजी जाती है, जो हिन्दी बहुत बेहतर समझती है। इंटरनेट न हो तो अपने आप ऑफ़लाइन सुनना चलता है। " +
-                    "सोते समय (\"नैना\" सुनने तक) कुछ नहीं भेजा जाता। Groq की मुफ़्त key console.groq.com/keys पर मिलती है।",
+                L.t("ऑफ़लाइन मॉडल छोटा है और हिन्दी में अक्सर ग़लत सुनता है। यह स्विच चालू होने पर, नैना के जागे रहते हुए, बोले गए वाक्य की आवाज़ ", "The small offline model often mishears Hindi. With this switch on, while Naina is awake, the audio of each sentence is ") +
+                    L.t("Groq की Whisper सेवा को भेजी जाती है, जो हिन्दी बहुत बेहतर समझती है। इंटरनेट न हो तो अपने आप ऑफ़लाइन सुनना चलता है। ", "sent to Groq's Whisper service, which understands Hindi much better. Without internet it falls back to offline hearing. ") +
+                    L.t("सोते समय (\"नैना\" सुनने तक) कुछ नहीं भेजा जाता। Groq की मुफ़्त key console.groq.com/keys पर मिलती है।", "Nothing is sent while she sleeps (until she hears \"Naina\"). A free Groq key is at console.groq.com/keys."),
                 13f, false
             )
         )
         groqEdit = EditText(this)
         groqEdit.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-        groqEdit.hint = "Groq key (सुनने के लिए)"
+        groqEdit.hint = L.t("Groq key (सुनने के लिए)", "Groq key (for hearing)")
         groqEdit.setText(prefs.groqKey)
         styleEdit(groqEdit)
         groqEdit.addTextChangedListener(object : TextWatcher {
@@ -365,9 +405,9 @@ class MainActivity : Activity() {
         })
         c.addView(groqEdit)
 
-        c.addView(heading("स्क्रीन देखना"))
+        c.addView(heading(L.t("स्क्रीन देखना", "Seeing the screen")))
         val vision = Switch(this)
-        vision.text = "AI को स्क्रीन की तस्वीर भी दिखाओ"
+        vision.text = L.t("AI को स्क्रीन की तस्वीर भी दिखाओ", "Also show the AI a picture of the screen")
         vision.setTextColor(TEXT)
         vision.textSize = 14f
         vision.isChecked = prefs.screenVision
@@ -375,18 +415,18 @@ class MainActivity : Activity() {
         c.addView(vision)
         c.addView(
             label(
-                "चालू होने पर, AI वाले काम में हर कदम पर आपकी स्क्रीन की छोटी तस्वीर ली जाती है ताकि नैना देख सके कि आप क्या कर रहे हैं और आगे क्या करना है, " +
-                    "जैसे \"स्क्रीन पर क्या है?\" पूछना। इसके लिए Accessibility, इंटरनेट और API key चाहिए, और Android 11 या उससे नया फ़ोन। " +
-                    "यह तस्वीर AI कंपनी को जाती है, इसलिए बैंक, पासवर्ड और OTP वाली स्क्रीन पर इसे बंद रखिए।",
+                L.t("चालू होने पर, AI वाले काम में हर कदम पर आपकी स्क्रीन की छोटी तस्वीर ली जाती है ताकि नैना देख सके कि आप क्या कर रहे हैं और आगे क्या करना है, ", "When on, during AI tasks a small picture of your screen is taken at every step so Naina can see what you are doing and what to do next, ") +
+                    L.t("जैसे \"स्क्रीन पर क्या है?\" पूछना। इसके लिए Accessibility, इंटरनेट और API key चाहिए, और Android 11 या उससे नया फ़ोन। ", "for example when you ask \"what is on the screen?\". It needs Accessibility, internet, an API key and Android 11 or newer. ") +
+                    L.t("यह तस्वीर AI कंपनी को जाती है, इसलिए बैंक, पासवर्ड और OTP वाली स्क्रीन पर इसे बंद रखिए।", "The picture goes to the AI company, so keep this off on bank, password and OTP screens."),
                 13f, false
             )
         )
 
-        c.addView(heading("AI (वैकल्पिक)"))
+        c.addView(heading(L.t("AI (वैकल्पिक)", "AI (optional)")))
         c.addView(
             label(
-                "कॉल, ऐप खोलना, अलार्म, टॉर्च, वॉल्यूम जैसे आम काम बिना AI के होते हैं। " +
-                    "AI की key सिर्फ़ मुश्किल कामों के लिए चाहिए।",
+                L.t("कॉल, ऐप खोलना, अलार्म, टॉर्च, वॉल्यूम जैसे आम काम बिना AI के होते हैं। ", "Everyday tasks like calls, opening apps, alarms, torch and volume work without AI. ") +
+                    L.t("AI की key सिर्फ़ मुश्किल कामों के लिए चाहिए।", "An AI key is only needed for harder tasks."),
                 13f, false
             )
         )
@@ -402,24 +442,24 @@ class MainActivity : Activity() {
         keyEdit.setText(prefs.apiKey)
         styleEdit(keyEdit)
         c.addView(keyEdit)
-        c.addView(label("मॉडल का नाम:", 13f, false))
+        c.addView(label(L.t("मॉडल का नाम:", "Model name:"), 13f, false))
         modelEdit = EditText(this)
         modelEdit.inputType = InputType.TYPE_CLASS_TEXT
         modelEdit.setText(prefs.model)
         styleEdit(modelEdit)
         c.addView(modelEdit)
-        c.addView(button("सेव करो और API जाँचो") { saveAndTestApi() })
+        c.addView(button(L.t("सेव करो और API जाँचो", "Save and test API")) { saveAndTestApi() })
 
-        c.addView(heading("बाक़ी"))
-        c.addView(button("चैट साफ़ करो") {
+        c.addView(heading(L.t("बाक़ी", "Other")))
+        c.addView(button(L.t("चैट साफ़ करो", "Clear chat")) {
             NainaLog.clear()
             closeDrawer()
         })
         c.addView(
             label(
-                "ध्यान: Naina चालू है तब माइक लगातार खुला रहता है (ऊपर हरा बिंदु दिखेगा), पर आवाज़ फ़ोन पर ही समझी जाती है, " +
-                    "कहीं भेजी नहीं जाती। AI इस्तेमाल करने पर ही आपका कमांड और स्क्रीन का टेक्स्ट AI कंपनी को जाता है। " +
-                    "बैंक/पेमेंट ऐप, पासवर्ड और OTP के साथ AI इस्तेमाल न करें।",
+                L.t("ध्यान: Naina चालू है तब माइक लगातार खुला रहता है (ऊपर हरा बिंदु दिखेगा), पर आवाज़ फ़ोन पर ही समझी जाती है, ", "Note: while Naina is on, the mic stays open (a green dot shows at the top), but speech is understood on the phone, ") +
+                    L.t("कहीं भेजी नहीं जाती। AI इस्तेमाल करने पर ही आपका कमांड और स्क्रीन का टेक्स्ट AI कंपनी को जाता है। ", "not sent anywhere. Only when AI is used do your command and screen text go to the AI company. ") +
+                    L.t("बैंक/पेमेंट ऐप, पासवर्ड और OTP के साथ AI इस्तेमाल न करें।", "Do not use AI with banking/payment apps, passwords or OTPs."),
                 12f, false
             )
         )
@@ -550,7 +590,7 @@ class MainActivity : Activity() {
             try {
                 assistant.run(cmd) { say -> NainaLog.add(NainaLog.NAINA + say) }
             } catch (e: Exception) {
-                NainaLog.add("गड़बड़: ${e.message}")
+                NainaLog.add(L.t("गड़बड़: ${e.message}", "Error: ${e.message}"))
             }
         }
     }
@@ -559,12 +599,14 @@ class MainActivity : Activity() {
 
     private fun refresh() {
         val code = Models.code(prefs.language)
-        val modelOk = Models.ready(this, code)
+        val bigId = Models.big(code)
+        val bigReady = Models.ready(this, bigId)
+        val modelOk = Models.ready(this, code) || bigReady
         val micOk = hasPerm(Manifest.permission.RECORD_AUDIO)
         val running = NainaService.running
 
         // top bar and mic
-        topStatus.text = if (running) "● सुन रही है" else "बंद"
+        topStatus.text = if (running) L.t("● सुन रही है", "● Listening") else L.t("बंद", "Off")
         topStatus.setTextColor(if (running) GREEN else MUTED)
         micBtn.background = if (running) GradientDrawable(
             GradientDrawable.Orientation.TL_BR, intArrayOf(CYAN, PURPLE, PINK)
@@ -573,38 +615,67 @@ class MainActivity : Activity() {
 
         // empty page hint
         emptyHint.text = when {
-            !micOk || !modelOk -> "शुरू करने के लिए ऊपर बाईं ओर ☰ खोलिए, आवाज़ का मॉडल डाउनलोड कीजिए और अनुमतियाँ दीजिए।"
-            running -> "सीधे बोलिए, \"नैना\" कहना ज़रूरी नहीं। रोकने के लिए \"सो जाओ\" कहिए।"
-            else -> "नीचे 🎙 दबाकर नैना को चालू कीजिए, या यहीं लिखकर कहिए।"
+            !micOk || !modelOk -> L.t("शुरू करने के लिए ऊपर बाईं ओर ☰ खोलिए, आवाज़ का मॉडल डाउनलोड कीजिए और अनुमतियाँ दीजिए।", "To begin, open ☰ at the top left, download the voice model and grant the permissions.")
+            running -> L.t("सीधे बोलिए, \"नैना\" कहना ज़रूरी नहीं। रोकने के लिए \"सो जाओ\" कहिए।", "Just speak, no need to say \"Naina\". Say \"go to sleep\" to stop.")
+            else -> L.t("नीचे 🎙 दबाकर नैना को चालू कीजिए, या यहीं लिखकर कहिए।", "Tap 🎙 below to switch Naina on, or type here.")
         }
 
         // side menu
         val sb = StringBuilder()
-        sb.append(if (running) "सेवा: चालू ✅" else "सेवा: बंद")
-        sb.append("\nआवाज़ का मॉडल: ").append(if (modelOk) "तैयार ✅" else "डाउनलोड नहीं हुआ ❌")
-        sb.append("\nस्क्रीन-कंट्रोल (Accessibility): ").append(if (a11yEnabled()) "चालू ✅" else "बंद ❌")
-        sb.append("\nAI key (वैकल्पिक): ").append(if (prefs.apiKey.isNotBlank()) "डाली हुई ✅" else "नहीं डाली")
+        sb.append(if (running) L.t("सेवा: चालू ✅", "Service: on ✅") else L.t("सेवा: बंद", "Service: off"))
+        sb.append(L.t("\nआवाज़ का मॉडल: ", "\nVoice model: ")).append(if (modelOk) L.t("तैयार ✅", "ready ✅") else L.t("डाउनलोड नहीं हुआ ❌", "not downloaded ❌"))
+        sb.append(L.t("\nस्क्रीन-कंट्रोल (Accessibility): ", "\nScreen control (Accessibility): ")).append(if (a11yEnabled()) L.t("चालू ✅", "on ✅") else L.t("बंद ❌", "off ❌"))
+        sb.append(L.t("\nAI key (वैकल्पिक): ", "\nAI key (optional): ")).append(if (prefs.apiKey.isNotBlank()) L.t("डाली हुई ✅", "added ✅") else L.t("नहीं डाली", "not added"))
         statusView.text = sb.toString()
 
-        langBtn.text = "बोलने की भाषा: " + if (prefs.language == "hi-IN") "हिन्दी (बदलने के लिए दबाएँ)" else "English (बदलने के लिए दबाएँ)"
-        providerBtn.text = "AI कंपनी: " + (if (prefs.provider == "groq") "Groq (मुफ़्त, तेज़)" else "Google Gemini") +
-            " - बदलने के लिए दबाएँ\nkey यहाँ मिलेगी: " + Prefs.keyHelp(prefs.provider)
+        langBtn.text = L.t("बोलने की भाषा: ", "Listening & speaking language: ") + if (prefs.language == "hi-IN") L.t("हिन्दी (बदलने के लिए दबाएँ)", "Hindi (tap to change)") else L.t("English (बदलने के लिए दबाएँ)", "English (tap to change)")
+        providerBtn.text = L.t("AI कंपनी: ", "AI company: ") + (if (prefs.provider == "groq") L.t("Groq (मुफ़्त, तेज़)", "Groq (free, fast)") else "Google Gemini") +
+            L.t(" - बदलने के लिए दबाएँ\nkey यहाँ मिलेगी: ", " - tap to change\nGet a key at: ") + Prefs.keyHelp(prefs.provider)
 
+        uiLangBtn.text = L.t("ऐप की भाषा: ", "App language: ") + if (prefs.uiLang == "hi") L.t("हिन्दी (बदलने के लिए दबाएँ)", "Hindi (tap to change)") else L.t("English (बदलने के लिए दबाएँ)", "English (tap to change)")
+        val smallReady = Models.ready(this, code)
+        val dl = downloadingId
+        val smallBusy = dl == code
+        val bigBusy = dl == bigId
+        val inUse = if (prefs.bigModel && bigReady) "big" else "small"
+
+        // big model block
         when {
-            downloading -> {
-                modelView.text = "डाउनलोड हो रहा है… $dlPercent%"
-                modelBtn.isEnabled = false
-                modelBtn.text = "रुकिए…"
+            bigBusy -> {
+                bigView.text = L.t("डाउनलोड हो रहा है… $dlPercent% (${Models.sizeMb(bigId)} MB)", "Downloading… $dlPercent% (${Models.sizeMb(bigId)} MB)")
+                bigBtn.isEnabled = false
+                bigBtn.text = L.t("रुकिए…", "Please wait…")
             }
-            modelOk -> {
-                modelView.text = "मॉडल तैयार है, अब इंटरनेट के बिना भी सुनेगी।"
-                modelBtn.isEnabled = true
-                modelBtn.text = "मॉडल दोबारा डाउनलोड करो"
+            bigReady -> {
+                bigView.text = L.t("तगड़ा मॉडल तैयार है ✅", "Strong model ready ✅")
+                bigBtn.isEnabled = dl == null
+                bigBtn.text = L.t("तगड़ा मॉडल दोबारा डाउनलोड करो", "Download the strong model again")
             }
             else -> {
-                modelView.text = (dlError?.let { "❌ $it\n" } ?: "") + "मॉडल का साइज़ करीब ${Models.sizeMb(code)} MB है।"
-                modelBtn.isEnabled = true
-                modelBtn.text = "⬇ मॉडल डाउनलोड करो (${Models.sizeMb(code)} MB)"
+                bigView.text = (if (dlError != null && dlErrorId == bigId) "❌ $dlError\n" else "") +
+                    L.t("डाउनलोड नहीं हुआ। साइज़ करीब ${Models.sizeMb(bigId)} MB है।", "Not downloaded. Size is about ${Models.sizeMb(bigId)} MB.")
+                bigBtn.isEnabled = dl == null
+                bigBtn.text = L.t("⬇ तगड़ा मॉडल डाउनलोड करो (${Models.sizeMb(bigId)} MB)", "⬇ Download strong model (${Models.sizeMb(bigId)} MB)")
+            }
+        }
+        bigUseBtn.visibility = if (bigReady) View.VISIBLE else View.GONE
+        bigUseBtn.text = L.t("सुनने के लिए इस्तेमाल: ", "Use for hearing: ") + (if (inUse == "big") L.t("तगड़ा मॉडल ✅ (छोटे पर जाने के लिए दबाएँ)", "strong model ✅ (tap to switch to small)") else L.t("छोटा मॉडल (तगड़े पर जाने के लिए दबाएँ)", "small model (tap to switch to strong)"))
+
+        when {
+            smallBusy -> {
+                modelView.text = L.t("डाउनलोड हो रहा है… $dlPercent%", "Downloading… $dlPercent%")
+                modelBtn.isEnabled = false
+                modelBtn.text = L.t("रुकिए…", "Please wait…")
+            }
+            smallReady -> {
+                modelView.text = L.t("मॉडल तैयार है, अब इंटरनेट के बिना भी सुनेगी।", "Model ready, she will now hear even without internet.")
+                modelBtn.isEnabled = dl == null
+                modelBtn.text = L.t("मॉडल दोबारा डाउनलोड करो", "Download the model again")
+            }
+            else -> {
+                modelView.text = (if (dlError != null && dlErrorId == code) "❌ $dlError\n" else "") + L.t("मॉडल का साइज़ करीब ${Models.sizeMb(code)} MB है।", "The model is about ${Models.sizeMb(code)} MB.")
+                modelBtn.isEnabled = dl == null
+                modelBtn.text = L.t("⬇ मॉडल डाउनलोड करो (${Models.sizeMb(code)} MB)", "⬇ Download model (${Models.sizeMb(code)} MB)")
             }
         }
         for ((p, v) in rows) v.text = if (p.granted()) "✅" else "❌"
@@ -612,20 +683,21 @@ class MainActivity : Activity() {
 
     // ------------------------------------------------------------------ actions
 
-    private fun downloadModel() {
+    private fun downloadModel(id: String) {
         if (downloading) return
-        val code = Models.code(prefs.language)
-        downloading = true
+        downloadingId = id
         dlPercent = 0
         dlError = null
+        dlErrorId = null
         refresh()
         thread {
             try {
-                Models.download(this, code) { dlPercent = it }
+                Models.download(this, id) { dlPercent = it }
             } catch (e: Exception) {
                 dlError = e.message ?: e.toString()
+                dlErrorId = id
             }
-            downloading = false
+            downloadingId = null
             ui.post { refresh() }
         }
     }
@@ -638,10 +710,10 @@ class MainActivity : Activity() {
     private fun saveAndTestApi() {
         saveAiFields()
         if (prefs.apiKey.isBlank()) {
-            Toast.makeText(this, "पहले API key डालिए", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, L.t("पहले API key डालिए", "Enter the API key first"), Toast.LENGTH_LONG).show()
             return
         }
-        Toast.makeText(this, "जाँच रही हूँ…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, L.t("जाँच रही हूँ…", "Testing…"), Toast.LENGTH_SHORT).show()
         val snapshot = Prefs(this)
         thread {
             val msg = try {
@@ -650,7 +722,7 @@ class MainActivity : Activity() {
                 "❌ " + (e.message ?: e.toString())
             }
             ui.post {
-                AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle("API जाँच").setMessage(msg).setPositiveButton("ठीक है", null).show()
+                AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle(L.t("API जाँच", "API test")).setMessage(msg).setPositiveButton(L.t("ठीक है", "OK"), null).show()
                 refresh()
             }
         }
@@ -667,12 +739,12 @@ class MainActivity : Activity() {
 
     private fun startNaina(action: String) {
         if (!hasPerm(Manifest.permission.RECORD_AUDIO)) {
-            Toast.makeText(this, "पहले माइक की अनुमति दीजिए", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, L.t("पहले माइक की अनुमति दीजिए", "Grant the mic permission first"), Toast.LENGTH_LONG).show()
             openDrawer()
             return
         }
-        if (!Models.ready(this, Models.code(prefs.language))) {
-            Toast.makeText(this, "पहले आवाज़ का मॉडल डाउनलोड कीजिए", Toast.LENGTH_LONG).show()
+        if (!Models.ready(this, Models.active(this, prefs)) && !Models.ready(this, Models.code(prefs.language))) {
+            Toast.makeText(this, L.t("पहले आवाज़ का मॉडल डाउनलोड कीजिए", "Download the voice model first"), Toast.LENGTH_LONG).show()
             openDrawer()
             return
         }
@@ -684,26 +756,26 @@ class MainActivity : Activity() {
 
     private fun perms(): List<Perm> {
         val list = ArrayList<Perm>()
-        list.add(runtimePerm("माइक", "आवाज़ सुनने के लिए (ज़रूरी)", Manifest.permission.RECORD_AUDIO, 1))
+        list.add(runtimePerm(L.t("माइक", "Microphone"), L.t("आवाज़ सुनने के लिए (ज़रूरी)", "To hear your voice (required)"), Manifest.permission.RECORD_AUDIO, 1))
         if (Build.VERSION.SDK_INT >= 33) {
-            list.add(runtimePerm("सूचनाएँ", "चालू होने की सूचना दिखाने के लिए", Manifest.permission.POST_NOTIFICATIONS, 2))
+            list.add(runtimePerm(L.t("सूचनाएँ", "Notifications"), L.t("चालू होने की सूचना दिखाने के लिए", "To show the "Naina is on" notice"), Manifest.permission.POST_NOTIFICATIONS, 2))
         }
-        list.add(runtimePerm("फ़ोन कॉल", "कॉल करने के लिए", Manifest.permission.CALL_PHONE, 3))
-        list.add(runtimePerm("SMS", "मैसेज भेजने के लिए", Manifest.permission.SEND_SMS, 4))
-        list.add(runtimePerm("Contacts", "नाम से नंबर ढूँढने के लिए", Manifest.permission.READ_CONTACTS, 5))
+        list.add(runtimePerm(L.t("फ़ोन कॉल", "Phone calls"), L.t("कॉल करने के लिए", "To make calls"), Manifest.permission.CALL_PHONE, 3))
+        list.add(runtimePerm("SMS", L.t("मैसेज भेजने के लिए", "To send messages"), Manifest.permission.SEND_SMS, 4))
+        list.add(runtimePerm("Contacts", L.t("नाम से नंबर ढूँढने के लिए", "To find numbers by name"), Manifest.permission.READ_CONTACTS, 5))
         list.add(
             Perm(
-                "Accessibility", "स्क्रीन पढ़ने, टैप, टाइप और स्क्रोल के लिए (ज़रूरी)",
+                "Accessibility", L.t("स्क्रीन पढ़ने, टैप, टाइप और स्क्रोल के लिए (ज़रूरी)", "To read the screen, tap, type and scroll (required)"),
                 { a11yEnabled() },
                 {
-                    Toast.makeText(this, "लिस्ट में 'Naina' ढूँढकर चालू कीजिए", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, L.t("लिस्ट में 'Naina' ढूँढकर चालू कीजिए", "Find 'Naina' in the list and switch it on"), Toast.LENGTH_LONG).show()
                     startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                 }
             )
         )
         list.add(
             Perm(
-                "दूसरे ऐप्स के ऊपर", "नैना का तैरता लोगो दिखाने के लिए (खींचकर कहीं भी रखें, दबाकर बोलें)",
+                L.t("दूसरे ऐप्स के ऊपर", "Display over other apps"), L.t("नैना का तैरता लोगो दिखाने के लिए (खींचकर कहीं भी रखें, दबाकर बोलें)", "To show the floating Naina logo (drag it anywhere, tap to talk)"),
                 { Settings.canDrawOverlays(this) },
                 {
                     startActivity(
@@ -714,7 +786,7 @@ class MainActivity : Activity() {
         )
         list.add(
             Perm(
-                "बैटरी छूट", "बैकग्राउंड में बंद न हो इसके लिए",
+                L.t("बैटरी छूट", "Battery exemption"), L.t("बैकग्राउंड में बंद न हो इसके लिए", "So she is not stopped in the background"),
                 { (getSystemService(POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(packageName) },
                 {
                     startActivity(
@@ -751,7 +823,7 @@ class MainActivity : Activity() {
     private fun openAppDetails() {
         Toast.makeText(
             this,
-            "यहाँ ऊपर ⋮ मेन्यू में 'Allow restricted settings' दबाइए, फिर Accessibility दोबारा खोलिए",
+            L.t("यहाँ ऊपर ⋮ मेन्यू में 'Allow restricted settings' दबाइए, फिर Accessibility दोबारा खोलिए", "Tap 'Allow restricted settings' in the ⋮ menu at the top, then open Accessibility again"),
             Toast.LENGTH_LONG
         ).show()
         startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
