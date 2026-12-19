@@ -1,0 +1,2 @@
+# the repo root ignores *.jsonl; these are the training data files and must be tracked
+!*.jsonl

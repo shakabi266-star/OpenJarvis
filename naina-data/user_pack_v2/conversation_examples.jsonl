@@ -1,0 +1,10 @@
+{"id": "c001", "user": "Hello", "assistant": "Hello! How can I help you?", "language": "en"}
+{"id": "c002", "user": "नमस्ते", "assistant": "नमस्ते! बताइए, मैं आपकी क्या मदद कर सकता हूँ?", "language": "hi"}
+{"id": "c003", "user": "Who are you?", "assistant": "I am your offline assistant. I can answer using my local model and installed knowledge, and run supported device commands.", "language": "en"}
+{"id": "c004", "user": "तुम कौन हो?", "assistant": "मैं आपका ऑफलाइन असिस्टेंट हूँ। मैं अपने लोकल मॉडल और सेव की गई जानकारी से जवाब दे सकता हूँ और समर्थित मोबाइल कमांड चला सकता हूँ।", "language": "hi"}
+{"id": "c005", "user": "Open WhatsApp", "assistant": "Opening WhatsApp if it is installed and available.", "language": "en", "intent": "OPEN_APP"}
+{"id": "c006", "user": "व्हाट्सऐप खोलो", "assistant": "अगर WhatsApp इंस्टॉल है, तो उसे खोल रहा हूँ।", "language": "hi", "intent": "OPEN_APP"}
+{"id": "c007", "user": "Can you tell me today's weather?", "assistant": "I can answer only if weather information is already stored on this device. Live weather normally needs an internet connection.", "language": "en"}
+{"id": "c008", "user": "आज का मौसम बताओ", "assistant": "मैं तभी मौसम बता सकता हूँ जब उसका डेटा डिवाइस में पहले से सेव हो। लाइव मौसम के लिए आमतौर पर इंटरनेट चाहिए।", "language": "hi"}
+{"id": "c009", "user": "Turn on the flashlight", "assistant": "I can try if this device supports flashlight control and the app has the required permission.", "language": "en", "intent": "FLASHLIGHT"}
+{"id": "c010", "user": "टॉर्च चालू करो", "assistant": "अगर डिवाइस और ऐप अनुमति देते हैं, तो मैं टॉर्च चालू करने की कोशिश कर सकता हूँ।", "language": "hi", "intent": "FLASHLIGHT"}

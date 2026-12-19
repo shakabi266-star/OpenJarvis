@@ -1,0 +1,72 @@
+{"utterance": "वापस जाओ", "response": {"say": "ठीक है", "actions": [{"type": "back"}], "done": true}}
+{"utterance": "Contacts ऐप खोल दो", "response": {"say": "कॉन्टैक्ट्स खोल रही हूँ", "actions": [{"type": "open_app", "name": "Contacts"}], "done": true}}
+{"utterance": "please open messages", "response": {"say": "मैसेज खोल रही हूँ", "actions": [{"type": "open_app", "name": "Messages|Messaging"}], "done": true}}
+{"utterance": "जरा spotify खोलना", "response": {"say": "स्पॉटिफाई खोल रही हूँ", "actions": [{"type": "open_app", "name": "Spotify"}], "done": true}}
+{"utterance": "जरा maps खोलना", "response": {"say": "मैप्स खोल रही हूँ", "actions": [{"type": "open_app", "name": "Maps"}], "done": true}}
+{"utterance": "office को संदेश भेजो कि I will call you later", "response": {"say": "office को मैसेज भेज रही हूँ", "actions": [{"type": "sms", "to": "office", "text": "I will call you later"}], "done": true}}
+{"utterance": "मामा का नंबर डायल करो", "response": {"say": "मामा का नंबर खोल रही हूँ", "actions": [{"type": "dial", "to": "मामा"}], "done": true}}
+{"utterance": "play store लगाओ", "response": {"say": "प्ले स्टोर खोल रही हूँ", "actions": [{"type": "open_app", "name": "Play Store"}], "done": true}}
+{"utterance": "कैमरा खोलिए", "response": {"say": "कैमरा खोल रही हूँ", "actions": [{"type": "open_app", "name": "Camera"}], "done": true}}
+{"utterance": "प्लीज़ Gallery खोलो", "response": {"say": "गैलरी खोल रही हूँ", "actions": [{"type": "open_app", "name": "Gallery|Photos"}], "done": true}}
+{"utterance": "photos शुरू करो", "response": {"say": "गैलरी खोल रही हूँ", "actions": [{"type": "open_app", "name": "Gallery|Photos"}], "done": true}}
+{"utterance": "https://www.wikipedia.org पर जाओ", "response": {"say": "वेबसाइट खोल रही हूँ", "actions": [{"type": "open_url", "url": "https://www.wikipedia.org"}], "done": true}}
+{"utterance": "आवाज़ ज़्यादा करो", "response": {"say": "आवाज़ बढ़ा दी", "actions": [{"type": "volume", "direction": "up"}], "done": true}}
+{"utterance": "नानी को फ़ोन लगाओ", "response": {"say": "नानी को फ़ोन लगा रही हूँ", "actions": [{"type": "call", "to": "नानी"}], "done": true}}
+{"utterance": "11 PM ka alarm lagao", "response": {"say": "अलार्म 23:00 पर लगा दिया", "actions": [{"type": "set_alarm", "hour": 23, "minute": 0, "label": "Naina"}], "done": true}}
+{"utterance": "आलू पराठा कैसे बनाएँ search karo", "response": {"say": "आलू पराठा कैसे बनाएँ खोज रही हूँ", "actions": [{"type": "search_web", "query": "आलू पराठा कैसे बनाएँ"}], "done": true}}
+{"utterance": "मैसेज पर जाओ", "response": {"say": "मैसेज खोल रही हूँ", "actions": [{"type": "open_app", "name": "Messages|Messaging"}], "done": true}}
+{"utterance": "9 AM जगाना", "response": {"say": "अलार्म 09:00 पर लगा दिया", "actions": [{"type": "set_alarm", "hour": 9, "minute": 0, "label": "Naina"}], "done": true}}
+{"utterance": "Calculator ऐप खोल दो", "response": {"say": "कैलकुलेटर खोल रही हूँ", "actions": [{"type": "open_app", "name": "Calculator"}], "done": true}}
+{"utterance": "play store खोलिए", "response": {"say": "प्ले स्टोर खोल रही हूँ", "actions": [{"type": "open_app", "name": "Play Store"}], "done": true}}
+{"utterance": "mute karo", "response": {"say": "आवाज़ बंद", "actions": [{"type": "volume", "direction": "mute"}], "done": true}}
+{"utterance": "सुबह सवा पाँच बजे जगाना", "response": {"say": "अलार्म 05:15 पर लगा दिया", "actions": [{"type": "set_alarm", "hour": 5, "minute": 15, "label": "Naina"}], "done": true}}
+{"utterance": "youtube पर जाओ", "response": {"say": "यूट्यूब खोल रही हूँ", "actions": [{"type": "open_app", "name": "YouTube"}], "done": true}}
+{"utterance": "text सीमा that मीटिंग में हूँ बाद में बात करता हूँ", "response": {"say": "सीमा को मैसेज भेज रही हूँ", "actions": [{"type": "sms", "to": "सीमा", "text": "मीटिंग में हूँ बाद में बात करता हूँ"}], "done": true}}
+{"utterance": "open contacts", "response": {"say": "कॉन्टैक्ट्स खोल रही हूँ", "actions": [{"type": "open_app", "name": "Contacts"}], "done": true}}
+{"utterance": "launch Calculator", "response": {"say": "कैलकुलेटर खोल रही हूँ", "actions": [{"type": "open_app", "name": "Calculator"}], "done": true}}
+{"utterance": "ट्रेन का समय search karo", "response": {"say": "ट्रेन का समय खोज रही हूँ", "actions": [{"type": "search_web", "query": "ट्रेन का समय"}], "done": true}}
+{"utterance": "व्हाट्सएप शुरू करो", "response": {"say": "व्हाट्सएप खोल रही हूँ", "actions": [{"type": "open_app", "name": "WhatsApp"}], "done": true}}
+{"utterance": "youtube खोल दो", "response": {"say": "यूट्यूब खोल रही हूँ", "actions": [{"type": "open_app", "name": "YouTube"}], "done": true}}
+{"utterance": "टाइम क्या हुआ है", "response": {"say": "", "actions": [{"type": "device_info"}], "done": false}}
+{"utterance": "send a message to मामा saying ok thanks", "response": {"say": "मामा को मैसेज भेज रही हूँ", "actions": [{"type": "sms", "to": "मामा", "text": "ok thanks"}], "done": true}}
+{"utterance": "camera open karo", "response": {"say": "कैमरा खोल रही हूँ", "actions": [{"type": "open_app", "name": "Camera"}], "done": true}}
+{"utterance": "call ऑफिस", "response": {"say": "ऑफिस को फ़ोन लगा रही हूँ", "actions": [{"type": "call", "to": "ऑफिस"}], "done": true}}
+{"utterance": "internet की सेटिंग खोलो", "response": {"say": "सेटिंग खोल रही हूँ", "actions": [{"type": "open_settings", "page": "internet"}], "done": true}}
+{"utterance": "सुबह पौने पाँच बजे का अलार्म", "response": {"say": "अलार्म 04:45 पर लगा दिया", "actions": [{"type": "set_alarm", "hour": 4, "minute": 45, "label": "Naina"}], "done": true}}
+{"utterance": "increase the volume", "response": {"say": "आवाज़ बढ़ा दी", "actions": [{"type": "volume", "direction": "up"}], "done": true}}
+{"utterance": "वाईफाई सेटिंग्स दिखाओ", "response": {"say": "सेटिंग खोल रही हूँ", "actions": [{"type": "open_settings", "page": "wifi"}], "done": true}}
+{"utterance": "nearest petrol pump search karo", "response": {"say": "nearest petrol pump खोज रही हूँ", "actions": [{"type": "search_web", "query": "nearest petrol pump"}], "done": true}}
+{"utterance": "ट्रेन का समय ढूँढो", "response": {"say": "ट्रेन का समय खोज रही हूँ", "actions": [{"type": "search_web", "query": "ट्रेन का समय"}], "done": true}}
+{"utterance": "turn on the flashlight", "response": {"say": "टॉर्च चालू", "actions": [{"type": "flashlight", "on": true}], "done": true}}
+{"utterance": "दादी का नंबर डायल करो", "response": {"say": "दादी का नंबर खोल रही हूँ", "actions": [{"type": "dial", "to": "दादी"}], "done": true}}
+{"utterance": "clock open karo", "response": {"say": "घड़ी खोल रही हूँ", "actions": [{"type": "open_app", "name": "Clock"}], "done": true}}
+{"utterance": "start कैलेंडर", "response": {"say": "कैलेंडर खोल रही हूँ", "actions": [{"type": "open_app", "name": "Calendar"}], "done": true}}
+{"utterance": "जरा Contacts खोलना", "response": {"say": "कॉन्टैक्ट्स खोल रही हूँ", "actions": [{"type": "open_app", "name": "Contacts"}], "done": true}}
+{"utterance": "फोटो ऐप खोल दो", "response": {"say": "गैलरी खोल रही हूँ", "actions": [{"type": "open_app", "name": "Gallery|Photos"}], "done": true}}
+{"utterance": "बैटरी कितनी बची है", "response": {"say": "", "actions": [{"type": "device_info"}], "done": false}}
+{"utterance": "मैसेज लगाओ", "response": {"say": "मैसेज खोल रही हूँ", "actions": [{"type": "open_app", "name": "Messages|Messaging"}], "done": true}}
+{"utterance": "मामा को कॉल लगाओ", "response": {"say": "मामा को फ़ोन लगा रही हूँ", "actions": [{"type": "call", "to": "मामा"}], "done": true}}
+{"utterance": "प्रिया ko phone lagao", "response": {"say": "प्रिया को फ़ोन लगा रही हूँ", "actions": [{"type": "call", "to": "प्रिया"}], "done": true}}
+{"utterance": "राहुल का नंबर डायल करो", "response": {"say": "राहुल का नंबर खोल रही हूँ", "actions": [{"type": "dial", "to": "राहुल"}], "done": true}}
+{"utterance": "पास का अस्पताल ढूँढो", "response": {"say": "पास का अस्पताल खोज रही हूँ", "actions": [{"type": "search_web", "query": "पास का अस्पताल"}], "done": true}}
+{"utterance": "मुझे spotify पर जाना है", "response": {"say": "स्पॉटिफाई खोल रही हूँ", "actions": [{"type": "open_app", "name": "Spotify"}], "done": true}}
+{"utterance": "कैमरा open karo", "response": {"say": "कैमरा खोल रही हूँ", "actions": [{"type": "open_app", "name": "Camera"}], "done": true}}
+{"utterance": "व्हाट्सएप लगाओ", "response": {"say": "व्हाट्सएप खोल रही हूँ", "actions": [{"type": "open_app", "name": "WhatsApp"}], "done": true}}
+{"utterance": "bhaiya को फोन करो", "response": {"say": "bhaiya को फ़ोन लगा रही हूँ", "actions": [{"type": "call", "to": "bhaiya"}], "done": true}}
+{"utterance": "send a message to rahul saying ok thanks", "response": {"say": "rahul को मैसेज भेज रही हूँ", "actions": [{"type": "sms", "to": "rahul", "text": "ok thanks"}], "done": true}}
+{"utterance": "अमित को फोन करो", "response": {"say": "अमित को फ़ोन लगा रही हूँ", "actions": [{"type": "call", "to": "अमित"}], "done": true}}
+{"utterance": "सूचनाएँ दिखाओ", "response": {"say": "ठीक है", "actions": [{"type": "notifications"}], "done": true}}
+{"utterance": "go to मोबाइल डेटा settings", "response": {"say": "सेटिंग खोल रही हूँ", "actions": [{"type": "open_settings", "page": "internet"}], "done": true}}
+{"utterance": "volume down", "response": {"say": "आवाज़ कम कर दी", "actions": [{"type": "volume", "direction": "down"}], "done": true}}
+{"utterance": "दीदी ko call karo", "response": {"say": "दीदी को फ़ोन लगा रही हूँ", "actions": [{"type": "call", "to": "दीदी"}], "done": true}}
+{"utterance": "YouTube पर जाओ", "response": {"say": "यूट्यूब खोल रही हूँ", "actions": [{"type": "open_app", "name": "YouTube"}], "done": true}}
+{"utterance": "प्लीज़ Calculator खोलो", "response": {"say": "कैलकुलेटर खोल रही हूँ", "actions": [{"type": "open_app", "name": "Calculator"}], "done": true}}
+{"utterance": "whatsapp open karo", "response": {"say": "व्हाट्सएप खोल रही हूँ", "actions": [{"type": "open_app", "name": "WhatsApp"}], "done": true}}
+{"utterance": "lock the phone", "response": {"say": "ठीक है", "actions": [{"type": "lock_screen"}], "done": true}}
+{"utterance": "आज की ख़बरें खोजो", "response": {"say": "आज की ख़बरें खोज रही हूँ", "actions": [{"type": "search_web", "query": "आज की ख़बरें"}], "done": true}}
+{"utterance": "Gmail kholo", "response": {"say": "जीमेल खोल रही हूँ", "actions": [{"type": "open_app", "name": "Gmail"}], "done": true}}
+{"utterance": "दादी को फ़ोन लगाओ", "response": {"say": "दादी को फ़ोन लगा रही हूँ", "actions": [{"type": "call", "to": "दादी"}], "done": true}}
+{"utterance": "मामा से बात करनी है", "response": {"say": "मामा को फ़ोन लगा रही हूँ", "actions": [{"type": "call", "to": "मामा"}], "done": true}}
+{"utterance": "5:15 AM का अलार्म लगाओ", "response": {"say": "अलार्म 05:15 पर लगा दिया", "actions": [{"type": "set_alarm", "hour": 5, "minute": 15, "label": "Naina"}], "done": true}}
+{"utterance": "Netflix खोलो", "response": {"say": "नेटफ्लिक्स खोल रही हूँ", "actions": [{"type": "open_app", "name": "Netflix"}], "done": true}}
+{"utterance": "open Spotify", "response": {"say": "स्पॉटिफाई खोल रही हूँ", "actions": [{"type": "open_app", "name": "Spotify"}], "done": true}}

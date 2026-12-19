@@ -1,0 +1,600 @@
+{"id": "cmd_0001", "utterance": "open WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0002", "utterance": "launch WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0003", "utterance": "start WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0004", "utterance": "run WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0005", "utterance": "bring up WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0006", "utterance": "मुझे WhatsApp खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0007", "utterance": "WhatsApp खोलो", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0008", "utterance": "WhatsApp शुरू करो", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0009", "utterance": "WhatsApp चालू करो", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0010", "utterance": "WhatsApp पर जाओ", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0011", "utterance": "open YouTube", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0012", "utterance": "launch YouTube", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0013", "utterance": "start YouTube", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0014", "utterance": "run YouTube", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0015", "utterance": "bring up YouTube", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0016", "utterance": "मुझे YouTube खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0017", "utterance": "YouTube खोलो", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0018", "utterance": "YouTube शुरू करो", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0019", "utterance": "YouTube चालू करो", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0020", "utterance": "YouTube पर जाओ", "intent": "OPEN_APP", "slots": {"app": "YouTube"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0021", "utterance": "open Chrome", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0022", "utterance": "launch Chrome", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0023", "utterance": "start Chrome", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0024", "utterance": "run Chrome", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0025", "utterance": "bring up Chrome", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0026", "utterance": "मुझे Chrome खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0027", "utterance": "Chrome खोलो", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0028", "utterance": "Chrome शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0029", "utterance": "Chrome चालू करो", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0030", "utterance": "Chrome पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Chrome"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0031", "utterance": "open Camera", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0032", "utterance": "launch Camera", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0033", "utterance": "start Camera", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0034", "utterance": "run Camera", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0035", "utterance": "bring up Camera", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0036", "utterance": "मुझे Camera खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0037", "utterance": "Camera खोलो", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0038", "utterance": "Camera शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0039", "utterance": "Camera चालू करो", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0040", "utterance": "Camera पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Camera"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0041", "utterance": "open Gallery", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0042", "utterance": "launch Gallery", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0043", "utterance": "start Gallery", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0044", "utterance": "run Gallery", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0045", "utterance": "bring up Gallery", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0046", "utterance": "मुझे Gallery खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0047", "utterance": "Gallery खोलो", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0048", "utterance": "Gallery शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0049", "utterance": "Gallery चालू करो", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0050", "utterance": "Gallery पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Gallery"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0051", "utterance": "open Settings", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0052", "utterance": "launch Settings", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0053", "utterance": "start Settings", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0054", "utterance": "run Settings", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0055", "utterance": "bring up Settings", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0056", "utterance": "मुझे Settings खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0057", "utterance": "Settings खोलो", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0058", "utterance": "Settings शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0059", "utterance": "Settings चालू करो", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0060", "utterance": "Settings पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Settings"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0061", "utterance": "open Calculator", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0062", "utterance": "launch Calculator", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0063", "utterance": "start Calculator", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0064", "utterance": "run Calculator", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0065", "utterance": "bring up Calculator", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0066", "utterance": "मुझे Calculator खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0067", "utterance": "Calculator खोलो", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0068", "utterance": "Calculator शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0069", "utterance": "Calculator चालू करो", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0070", "utterance": "Calculator पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Calculator"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0071", "utterance": "open Calendar", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0072", "utterance": "launch Calendar", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0073", "utterance": "start Calendar", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0074", "utterance": "run Calendar", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0075", "utterance": "bring up Calendar", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0076", "utterance": "मुझे Calendar खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0077", "utterance": "Calendar खोलो", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0078", "utterance": "Calendar शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0079", "utterance": "Calendar चालू करो", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0080", "utterance": "Calendar पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Calendar"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0081", "utterance": "open Clock", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0082", "utterance": "launch Clock", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0083", "utterance": "start Clock", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0084", "utterance": "run Clock", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0085", "utterance": "bring up Clock", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0086", "utterance": "मुझे Clock खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0087", "utterance": "Clock खोलो", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0088", "utterance": "Clock शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0089", "utterance": "Clock चालू करो", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0090", "utterance": "Clock पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Clock"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0091", "utterance": "open Maps", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0092", "utterance": "launch Maps", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0093", "utterance": "start Maps", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0094", "utterance": "run Maps", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0095", "utterance": "bring up Maps", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0096", "utterance": "मुझे Maps खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0097", "utterance": "Maps खोलो", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0098", "utterance": "Maps शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0099", "utterance": "Maps चालू करो", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0100", "utterance": "Maps पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Maps"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0101", "utterance": "open Files", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0102", "utterance": "launch Files", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0103", "utterance": "start Files", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0104", "utterance": "run Files", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0105", "utterance": "bring up Files", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0106", "utterance": "मुझे Files खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0107", "utterance": "Files खोलो", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0108", "utterance": "Files शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0109", "utterance": "Files चालू करो", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0110", "utterance": "Files पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Files"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0111", "utterance": "open Contacts", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0112", "utterance": "launch Contacts", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0113", "utterance": "start Contacts", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0114", "utterance": "run Contacts", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0115", "utterance": "bring up Contacts", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0116", "utterance": "मुझे Contacts खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0117", "utterance": "Contacts खोलो", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0118", "utterance": "Contacts शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0119", "utterance": "Contacts चालू करो", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0120", "utterance": "Contacts पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Contacts"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0121", "utterance": "open Phone", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0122", "utterance": "launch Phone", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0123", "utterance": "start Phone", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0124", "utterance": "run Phone", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0125", "utterance": "bring up Phone", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0126", "utterance": "मुझे Phone खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0127", "utterance": "Phone खोलो", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0128", "utterance": "Phone शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0129", "utterance": "Phone चालू करो", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0130", "utterance": "Phone पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Phone"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0131", "utterance": "open Messages", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0132", "utterance": "launch Messages", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0133", "utterance": "start Messages", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0134", "utterance": "run Messages", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0135", "utterance": "bring up Messages", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0136", "utterance": "मुझे Messages खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0137", "utterance": "Messages खोलो", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0138", "utterance": "Messages शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0139", "utterance": "Messages चालू करो", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0140", "utterance": "Messages पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Messages"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0141", "utterance": "open Music", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0142", "utterance": "launch Music", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0143", "utterance": "start Music", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0144", "utterance": "run Music", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0145", "utterance": "bring up Music", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0146", "utterance": "मुझे Music खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0147", "utterance": "Music खोलो", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0148", "utterance": "Music शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0149", "utterance": "Music चालू करो", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0150", "utterance": "Music पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Music"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0151", "utterance": "open Play Store", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0152", "utterance": "launch Play Store", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0153", "utterance": "start Play Store", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0154", "utterance": "run Play Store", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0155", "utterance": "bring up Play Store", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0156", "utterance": "मुझे Play Store खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0157", "utterance": "Play Store खोलो", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0158", "utterance": "Play Store शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0159", "utterance": "Play Store चालू करो", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0160", "utterance": "Play Store पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Play Store"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0161", "utterance": "open Gmail", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0162", "utterance": "launch Gmail", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0163", "utterance": "start Gmail", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0164", "utterance": "run Gmail", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0165", "utterance": "bring up Gmail", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0166", "utterance": "मुझे Gmail खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0167", "utterance": "Gmail खोलो", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0168", "utterance": "Gmail शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0169", "utterance": "Gmail चालू करो", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0170", "utterance": "Gmail पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Gmail"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0171", "utterance": "open Photos", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0172", "utterance": "launch Photos", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0173", "utterance": "start Photos", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0174", "utterance": "run Photos", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0175", "utterance": "bring up Photos", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0176", "utterance": "मुझे Photos खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0177", "utterance": "Photos खोलो", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0178", "utterance": "Photos शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0179", "utterance": "Photos चालू करो", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0180", "utterance": "Photos पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Photos"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0181", "utterance": "open Recorder", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0182", "utterance": "launch Recorder", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0183", "utterance": "start Recorder", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0184", "utterance": "run Recorder", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0185", "utterance": "bring up Recorder", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0186", "utterance": "मुझे Recorder खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0187", "utterance": "Recorder खोलो", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0188", "utterance": "Recorder शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0189", "utterance": "Recorder चालू करो", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0190", "utterance": "Recorder पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Recorder"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0191", "utterance": "open Browser", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0192", "utterance": "launch Browser", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0193", "utterance": "start Browser", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0194", "utterance": "run Browser", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0195", "utterance": "bring up Browser", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0196", "utterance": "मुझे Browser खोलकर दो", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0197", "utterance": "Browser खोलो", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0198", "utterance": "Browser शुरू करो", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0199", "utterance": "Browser चालू करो", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0200", "utterance": "Browser पर जाओ", "intent": "OPEN_APP", "slots": {"app": "Browser"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0201", "utterance": "open Wi-Fi settings", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "open {page} settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0202", "utterance": "go to Wi-Fi settings", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "go to {page} settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0203", "utterance": "show Wi-Fi settings", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "show {page} settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0204", "utterance": "take me to Wi-Fi", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "take me to {page}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0205", "utterance": "Wi-Fi settings kholo", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "{page} settings kholo"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0206", "utterance": "Wi-Fi की सेटिंग खोलो", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "{page} की सेटिंग खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0207", "utterance": "Wi-Fi सेटिंग्स दिखाओ", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "{page} सेटिंग्स दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0208", "utterance": "Wi-Fi पर ले चलो", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "{page} पर ले चलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0209", "utterance": "abrir ajustes de Wi-Fi", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "abrir ajustes de {page}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0210", "utterance": "ouvrir les paramètres Wi-Fi", "intent": "OPEN_SETTINGS_PAGE", "slots": {"template": "ouvrir les paramètres {page}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0211", "utterance": "help", "intent": "ASSISTANT_HELP", "slots": {"template": "help"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0212", "utterance": "show commands", "intent": "ASSISTANT_HELP", "slots": {"template": "show commands"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0213", "utterance": "what can you do", "intent": "ASSISTANT_HELP", "slots": {"template": "what can you do"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0214", "utterance": "list your features", "intent": "ASSISTANT_HELP", "slots": {"template": "list your features"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0215", "utterance": "show available actions", "intent": "ASSISTANT_HELP", "slots": {"template": "show available actions"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0216", "utterance": "मदद करो", "intent": "ASSISTANT_HELP", "slots": {"template": "मदद करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0217", "utterance": "तुम क्या कर सकते हो", "intent": "ASSISTANT_HELP", "slots": {"template": "तुम क्या कर सकते हो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0218", "utterance": "कमांड की सूची दिखाओ", "intent": "ASSISTANT_HELP", "slots": {"template": "कमांड की सूची दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0219", "utterance": "सारे फीचर बताओ", "intent": "ASSISTANT_HELP", "slots": {"template": "सारे फीचर बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0220", "utterance": "उपलब्ध कमांड बताओ", "intent": "ASSISTANT_HELP", "slots": {"template": "उपलब्ध कमांड बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0221", "utterance": "what time is it", "intent": "TIME_DATE", "slots": {"template": "what time is it"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0222", "utterance": "tell me the time", "intent": "TIME_DATE", "slots": {"template": "tell me the time"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0223", "utterance": "what is today's date", "intent": "TIME_DATE", "slots": {"template": "what is today's date"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0224", "utterance": "show date and time", "intent": "TIME_DATE", "slots": {"template": "show date and time"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0225", "utterance": "current time please", "intent": "TIME_DATE", "slots": {"template": "current time please"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0226", "utterance": "अभी कितने बजे हैं", "intent": "TIME_DATE", "slots": {"template": "अभी कितने बजे हैं"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0227", "utterance": "आज तारीख क्या है", "intent": "TIME_DATE", "slots": {"template": "आज तारीख क्या है"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0228", "utterance": "समय बताओ", "intent": "TIME_DATE", "slots": {"template": "समय बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0229", "utterance": "आज कौन सी तारीख है", "intent": "TIME_DATE", "slots": {"template": "आज कौन सी तारीख है"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0230", "utterance": "दिन और समय बताओ", "intent": "TIME_DATE", "slots": {"template": "दिन और समय बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0231", "utterance": "calculate 25 times 8", "intent": "CALCULATE", "slots": {"template": "calculate {expression}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0232", "utterance": "solve 25 times 8", "intent": "CALCULATE", "slots": {"template": "solve {expression}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0233", "utterance": "what is 25 times 8", "intent": "CALCULATE", "slots": {"template": "what is {expression}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0234", "utterance": "work out 25 times 8", "intent": "CALCULATE", "slots": {"template": "work out {expression}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0235", "utterance": "compute 25 times 8", "intent": "CALCULATE", "slots": {"template": "compute {expression}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0236", "utterance": "25 times 8 का हिसाब लगाओ", "intent": "CALCULATE", "slots": {"template": "{expression} का हिसाब लगाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0237", "utterance": "25 times 8 हल करो", "intent": "CALCULATE", "slots": {"template": "{expression} हल करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0238", "utterance": "25 times 8 कितना होता है", "intent": "CALCULATE", "slots": {"template": "{expression} कितना होता है"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0239", "utterance": "25 times 8 की गणना करो", "intent": "CALCULATE", "slots": {"template": "{expression} की गणना करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0240", "utterance": "25 times 8 निकालो", "intent": "CALCULATE", "slots": {"template": "{expression} निकालो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0241", "utterance": "translate hello to Hindi", "intent": "TRANSLATE", "slots": {"template": "translate {text} to {language}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0242", "utterance": "convert hello into Hindi", "intent": "TRANSLATE", "slots": {"template": "convert {text} into {language}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0243", "utterance": "how do I say hello in Hindi", "intent": "TRANSLATE", "slots": {"template": "how do I say {text} in {language}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0244", "utterance": "hello का Hindi में अनुवाद करो", "intent": "TRANSLATE", "slots": {"template": "{text} का {language} में अनुवाद करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0245", "utterance": "hello को Hindi में बदलो", "intent": "TRANSLATE", "slots": {"template": "{text} को {language} में बदलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0246", "utterance": "hello Hindi में बोलो", "intent": "TRANSLATE", "slots": {"template": "{text} {language} में बोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0247", "utterance": "traduce hello al Hindi", "intent": "TRANSLATE", "slots": {"template": "traduce {text} al {language}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0248", "utterance": "traduis hello en Hindi", "intent": "TRANSLATE", "slots": {"template": "traduis {text} en {language}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0249", "utterance": "übersetze hello ins Hindi", "intent": "TRANSLATE", "slots": {"template": "übersetze {text} ins {language}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0250", "utterance": "ترجم hello إلى Hindi", "intent": "TRANSLATE", "slots": {"template": "ترجم {text} إلى {language}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0251", "utterance": "search for {query}", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "search for {query}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0252", "utterance": "find information about {query}", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "find information about {query}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0253", "utterance": "look up {query}", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "look up {query}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0254", "utterance": "find {query}", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "find {query}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0255", "utterance": "{query} खोजो", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "{query} खोजो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0256", "utterance": "{query} के बारे में जानकारी दो", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "{query} के बारे में जानकारी दो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0257", "utterance": "{query} ढूँढो", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "{query} ढूँढो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0258", "utterance": "{query} सर्च करो", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "{query} सर्च करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0259", "utterance": "buscar {query}", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "buscar {query}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0260", "utterance": "chercher {query}", "intent": "WEB_OR_LOCAL_SEARCH", "slots": {"template": "chercher {query}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0261", "utterance": "create a note", "intent": "NOTE_ACTION", "slots": {"template": "create a note"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0262", "utterance": "make a new note", "intent": "NOTE_ACTION", "slots": {"template": "make a new note"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0263", "utterance": "save this as a note", "intent": "NOTE_ACTION", "slots": {"template": "save this as a note"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0264", "utterance": "show my notes", "intent": "NOTE_ACTION", "slots": {"template": "show my notes"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0265", "utterance": "read my latest note", "intent": "NOTE_ACTION", "slots": {"template": "read my latest note"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0266", "utterance": "नोट बनाओ", "intent": "NOTE_ACTION", "slots": {"template": "नोट बनाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0267", "utterance": "नई नोट लिखो", "intent": "NOTE_ACTION", "slots": {"template": "नई नोट लिखो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0268", "utterance": "इसे नोट में सेव करो", "intent": "NOTE_ACTION", "slots": {"template": "इसे नोट में सेव करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0269", "utterance": "मेरे नोट दिखाओ", "intent": "NOTE_ACTION", "slots": {"template": "मेरे नोट दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0270", "utterance": "आखिरी नोट पढ़ो", "intent": "NOTE_ACTION", "slots": {"template": "आखिरी नोट पढ़ो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0271", "utterance": "set an alarm", "intent": "ALARM_TIMER", "slots": {"template": "set an alarm"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0272", "utterance": "wake me up at 7 AM", "intent": "ALARM_TIMER", "slots": {"template": "wake me up at {time}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0273", "utterance": "set a timer for 5 minutes", "intent": "ALARM_TIMER", "slots": {"template": "set a timer for {duration}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0274", "utterance": "show my alarms", "intent": "ALARM_TIMER", "slots": {"template": "show my alarms"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0275", "utterance": "cancel the alarm", "intent": "ALARM_TIMER", "slots": {"template": "cancel the alarm"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0276", "utterance": "अलार्म लगाओ", "intent": "ALARM_TIMER", "slots": {"template": "अलार्म लगाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0277", "utterance": "7 AM बजे जगाना", "intent": "ALARM_TIMER", "slots": {"template": "{time} बजे जगाना"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0278", "utterance": "5 minutes का टाइमर लगाओ", "intent": "ALARM_TIMER", "slots": {"template": "{duration} का टाइमर लगाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0279", "utterance": "मेरे अलार्म दिखाओ", "intent": "ALARM_TIMER", "slots": {"template": "मेरे अलार्म दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0280", "utterance": "अलार्म बंद करो", "intent": "ALARM_TIMER", "slots": {"template": "अलार्म बंद करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0281", "utterance": "play music", "intent": "MEDIA_CONTROL", "slots": {"template": "play music"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0282", "utterance": "pause music", "intent": "MEDIA_CONTROL", "slots": {"template": "pause music"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0283", "utterance": "resume playback", "intent": "MEDIA_CONTROL", "slots": {"template": "resume playback"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0284", "utterance": "next track", "intent": "MEDIA_CONTROL", "slots": {"template": "next track"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0285", "utterance": "previous track", "intent": "MEDIA_CONTROL", "slots": {"template": "previous track"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0286", "utterance": "गाना चलाओ", "intent": "MEDIA_CONTROL", "slots": {"template": "गाना चलाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0287", "utterance": "म्यूजिक रोक दो", "intent": "MEDIA_CONTROL", "slots": {"template": "म्यूजिक रोक दो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0288", "utterance": "फिर से चलाओ", "intent": "MEDIA_CONTROL", "slots": {"template": "फिर से चलाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0289", "utterance": "अगला गाना", "intent": "MEDIA_CONTROL", "slots": {"template": "अगला गाना"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0290", "utterance": "पिछला गाना", "intent": "MEDIA_CONTROL", "slots": {"template": "पिछला गाना"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0291", "utterance": "increase volume", "intent": "VOLUME_CONTROL", "slots": {"template": "increase volume"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0292", "utterance": "decrease volume", "intent": "VOLUME_CONTROL", "slots": {"template": "decrease volume"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0293", "utterance": "mute volume", "intent": "VOLUME_CONTROL", "slots": {"template": "mute volume"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0294", "utterance": "unmute volume", "intent": "VOLUME_CONTROL", "slots": {"template": "unmute volume"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0295", "utterance": "set volume to 50 percent", "intent": "VOLUME_CONTROL", "slots": {"template": "set volume to {level} percent"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0296", "utterance": "आवाज़ बढ़ाओ", "intent": "VOLUME_CONTROL", "slots": {"template": "आवाज़ बढ़ाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0297", "utterance": "आवाज़ कम करो", "intent": "VOLUME_CONTROL", "slots": {"template": "आवाज़ कम करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0298", "utterance": "आवाज़ बंद करो", "intent": "VOLUME_CONTROL", "slots": {"template": "आवाज़ बंद करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0299", "utterance": "आवाज़ चालू करो", "intent": "VOLUME_CONTROL", "slots": {"template": "आवाज़ चालू करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0300", "utterance": "वॉल्यूम 50 प्रतिशत करो", "intent": "VOLUME_CONTROL", "slots": {"template": "वॉल्यूम {level} प्रतिशत करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0301", "utterance": "increase brightness", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "increase brightness"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0302", "utterance": "decrease brightness", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "decrease brightness"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0303", "utterance": "set brightness to 50 percent", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "set brightness to {level} percent"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0304", "utterance": "make screen brighter", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "make screen brighter"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0305", "utterance": "make screen dimmer", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "make screen dimmer"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0306", "utterance": "ब्राइटनेस बढ़ाओ", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "ब्राइटनेस बढ़ाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0307", "utterance": "ब्राइटनेस कम करो", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "ब्राइटनेस कम करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0308", "utterance": "स्क्रीन ज्यादा चमकाओ", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "स्क्रीन ज्यादा चमकाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0309", "utterance": "स्क्रीन धीमी करो", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "स्क्रीन धीमी करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0310", "utterance": "चमक 50 प्रतिशत करो", "intent": "BRIGHTNESS_CONTROL", "slots": {"template": "चमक {level} प्रतिशत करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0311", "utterance": "turn on flashlight", "intent": "FLASHLIGHT", "slots": {"template": "turn on flashlight"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0312", "utterance": "turn off flashlight", "intent": "FLASHLIGHT", "slots": {"template": "turn off flashlight"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0313", "utterance": "switch on torch", "intent": "FLASHLIGHT", "slots": {"template": "switch on torch"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0314", "utterance": "switch off torch", "intent": "FLASHLIGHT", "slots": {"template": "switch off torch"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0315", "utterance": "toggle flashlight", "intent": "FLASHLIGHT", "slots": {"template": "toggle flashlight"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0316", "utterance": "टॉर्च चालू करो", "intent": "FLASHLIGHT", "slots": {"template": "टॉर्च चालू करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0317", "utterance": "टॉर्च बंद करो", "intent": "FLASHLIGHT", "slots": {"template": "टॉर्च बंद करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0318", "utterance": "फ्लैशलाइट ऑन करो", "intent": "FLASHLIGHT", "slots": {"template": "फ्लैशलाइट ऑन करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0319", "utterance": "फ्लैशलाइट ऑफ करो", "intent": "FLASHLIGHT", "slots": {"template": "फ्लैशलाइट ऑफ करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0320", "utterance": "टॉर्च बदलो", "intent": "FLASHLIGHT", "slots": {"template": "टॉर्च बदलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0321", "utterance": "show battery level", "intent": "BATTERY_INFO", "slots": {"template": "show battery level"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0322", "utterance": "how much battery is left", "intent": "BATTERY_INFO", "slots": {"template": "how much battery is left"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0323", "utterance": "is my phone charging", "intent": "BATTERY_INFO", "slots": {"template": "is my phone charging"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0324", "utterance": "tell battery status", "intent": "BATTERY_INFO", "slots": {"template": "tell battery status"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0325", "utterance": "battery health information", "intent": "BATTERY_INFO", "slots": {"template": "battery health information"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0326", "utterance": "बैटरी कितनी बची है", "intent": "BATTERY_INFO", "slots": {"template": "बैटरी कितनी बची है"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0327", "utterance": "फोन चार्ज हो रहा है क्या", "intent": "BATTERY_INFO", "slots": {"template": "फोन चार्ज हो रहा है क्या"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0328", "utterance": "बैटरी की स्थिति बताओ", "intent": "BATTERY_INFO", "slots": {"template": "बैटरी की स्थिति बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0329", "utterance": "बैटरी प्रतिशत बताओ", "intent": "BATTERY_INFO", "slots": {"template": "बैटरी प्रतिशत बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0330", "utterance": "चार्जिंग की जानकारी दो", "intent": "BATTERY_INFO", "slots": {"template": "चार्जिंग की जानकारी दो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0331", "utterance": "check storage", "intent": "STORAGE_INFO", "slots": {"template": "check storage"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0332", "utterance": "how much space is free", "intent": "STORAGE_INFO", "slots": {"template": "how much space is free"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0333", "utterance": "show storage usage", "intent": "STORAGE_INFO", "slots": {"template": "show storage usage"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0334", "utterance": "is my storage almost full", "intent": "STORAGE_INFO", "slots": {"template": "is my storage almost full"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0335", "utterance": "open storage details", "intent": "STORAGE_INFO", "slots": {"template": "open storage details"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0336", "utterance": "स्टोरेज चेक करो", "intent": "STORAGE_INFO", "slots": {"template": "स्टोरेज चेक करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0337", "utterance": "कितनी जगह खाली है", "intent": "STORAGE_INFO", "slots": {"template": "कितनी जगह खाली है"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0338", "utterance": "स्टोरेज इस्तेमाल बताओ", "intent": "STORAGE_INFO", "slots": {"template": "स्टोरेज इस्तेमाल बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0339", "utterance": "मेमोरी कितनी बची है", "intent": "STORAGE_INFO", "slots": {"template": "मेमोरी कितनी बची है"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0340", "utterance": "स्टोरेज की जानकारी खोलो", "intent": "STORAGE_INFO", "slots": {"template": "स्टोरेज की जानकारी खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0341", "utterance": "show network status", "intent": "NETWORK_INFO", "slots": {"template": "show network status"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0342", "utterance": "am I connected to Wi-Fi", "intent": "NETWORK_INFO", "slots": {"template": "am I connected to Wi-Fi"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0343", "utterance": "check mobile data status", "intent": "NETWORK_INFO", "slots": {"template": "check mobile data status"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0344", "utterance": "show signal information", "intent": "NETWORK_INFO", "slots": {"template": "show signal information"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0345", "utterance": "is airplane mode on", "intent": "NETWORK_INFO", "slots": {"template": "is airplane mode on"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0346", "utterance": "नेटवर्क की स्थिति बताओ", "intent": "NETWORK_INFO", "slots": {"template": "नेटवर्क की स्थिति बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0347", "utterance": "वाईफाई जुड़ा है क्या", "intent": "NETWORK_INFO", "slots": {"template": "वाईफाई जुड़ा है क्या"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0348", "utterance": "मोबाइल डेटा चेक करो", "intent": "NETWORK_INFO", "slots": {"template": "मोबाइल डेटा चेक करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0349", "utterance": "सिग्नल बता दो", "intent": "NETWORK_INFO", "slots": {"template": "सिग्नल बता दो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0350", "utterance": "एयरप्लेन मोड चालू है क्या", "intent": "NETWORK_INFO", "slots": {"template": "एयरप्लेन मोड चालू है क्या"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0351", "utterance": "open https://example.com", "intent": "OPEN_LINK", "slots": {"template": "open {url}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0352", "utterance": "visit https://example.com", "intent": "OPEN_LINK", "slots": {"template": "visit {url}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0353", "utterance": "go to https://example.com", "intent": "OPEN_LINK", "slots": {"template": "go to {url}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0354", "utterance": "open this website https://example.com", "intent": "OPEN_LINK", "slots": {"template": "open this website {url}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0355", "utterance": "browse to https://example.com", "intent": "OPEN_LINK", "slots": {"template": "browse to {url}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0356", "utterance": "https://example.com खोलो", "intent": "OPEN_LINK", "slots": {"template": "{url} खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0357", "utterance": "https://example.com पर जाओ", "intent": "OPEN_LINK", "slots": {"template": "{url} पर जाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0358", "utterance": "यह वेबसाइट खोलो https://example.com", "intent": "OPEN_LINK", "slots": {"template": "यह वेबसाइट खोलो {url}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0359", "utterance": "इस लिंक को खोलो https://example.com", "intent": "OPEN_LINK", "slots": {"template": "इस लिंक को खोलो {url}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0360", "utterance": "वेबसाइट पर ले चलो https://example.com", "intent": "OPEN_LINK", "slots": {"template": "वेबसाइट पर ले चलो {url}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0361", "utterance": "call saved contact", "intent": "CALL_CONTACT", "slots": {"template": "call {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0362", "utterance": "dial saved contact", "intent": "CALL_CONTACT", "slots": {"template": "dial {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0363", "utterance": "phone saved contact", "intent": "CALL_CONTACT", "slots": {"template": "phone {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0364", "utterance": "start a call with saved contact", "intent": "CALL_CONTACT", "slots": {"template": "start a call with {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0365", "utterance": "open dialer for saved contact", "intent": "CALL_CONTACT", "slots": {"template": "open dialer for {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0366", "utterance": "saved contact को कॉल करो", "intent": "CALL_CONTACT", "slots": {"template": "{contact} को कॉल करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0367", "utterance": "saved contact को फोन लगाओ", "intent": "CALL_CONTACT", "slots": {"template": "{contact} को फोन लगाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0368", "utterance": "saved contact का नंबर मिलाओ", "intent": "CALL_CONTACT", "slots": {"template": "{contact} का नंबर मिलाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0369", "utterance": "saved contact से बात करनी है", "intent": "CALL_CONTACT", "slots": {"template": "{contact} से बात करनी है"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0370", "utterance": "saved contact के लिए डायलर खोलो", "intent": "CALL_CONTACT", "slots": {"template": "{contact} के लिए डायलर खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0371", "utterance": "find contact saved contact", "intent": "CONTACT_LOOKUP", "slots": {"template": "find contact {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0372", "utterance": "show number for saved contact", "intent": "CONTACT_LOOKUP", "slots": {"template": "show number for {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0373", "utterance": "look up saved contact in contacts", "intent": "CONTACT_LOOKUP", "slots": {"template": "look up {contact} in contacts"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0374", "utterance": "open contact saved contact", "intent": "CONTACT_LOOKUP", "slots": {"template": "open contact {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0375", "utterance": "search contacts for saved contact", "intent": "CONTACT_LOOKUP", "slots": {"template": "search contacts for {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0376", "utterance": "saved contact का नंबर ढूँढो", "intent": "CONTACT_LOOKUP", "slots": {"template": "{contact} का नंबर ढूँढो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0377", "utterance": "saved contact का कॉन्टैक्ट दिखाओ", "intent": "CONTACT_LOOKUP", "slots": {"template": "{contact} का कॉन्टैक्ट दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0378", "utterance": "कॉन्टैक्ट में saved contact खोजो", "intent": "CONTACT_LOOKUP", "slots": {"template": "कॉन्टैक्ट में {contact} खोजो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0379", "utterance": "saved contact की जानकारी खोलो", "intent": "CONTACT_LOOKUP", "slots": {"template": "{contact} की जानकारी खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0380", "utterance": "saved contact का फोन नंबर बताओ", "intent": "CONTACT_LOOKUP", "slots": {"template": "{contact} का फोन नंबर बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0381", "utterance": "write a message to saved contact", "intent": "SMS_DRAFT", "slots": {"template": "write a message to {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0382", "utterance": "draft an SMS to saved contact", "intent": "SMS_DRAFT", "slots": {"template": "draft an SMS to {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0383", "utterance": "open messages for saved contact", "intent": "SMS_DRAFT", "slots": {"template": "open messages for {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0384", "utterance": "prepare a text for saved contact", "intent": "SMS_DRAFT", "slots": {"template": "prepare a text for {contact}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0385", "utterance": "compose a message", "intent": "SMS_DRAFT", "slots": {"template": "compose a message"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0386", "utterance": "saved contact के लिए मैसेज लिखो", "intent": "SMS_DRAFT", "slots": {"template": "{contact} के लिए मैसेज लिखो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0387", "utterance": "saved contact को संदेश तैयार करो", "intent": "SMS_DRAFT", "slots": {"template": "{contact} को संदेश तैयार करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0388", "utterance": "saved contact के लिए SMS ड्राफ्ट बनाओ", "intent": "SMS_DRAFT", "slots": {"template": "{contact} के लिए SMS ड्राफ्ट बनाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0389", "utterance": "मैसेज लिखने का पेज खोलो", "intent": "SMS_DRAFT", "slots": {"template": "मैसेज लिखने का पेज खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0390", "utterance": "संदेश तैयार करो", "intent": "SMS_DRAFT", "slots": {"template": "संदेश तैयार करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0391", "utterance": "take a photo", "intent": "PHOTO_ACTION", "slots": {"template": "take a photo"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0392", "utterance": "open selfie camera", "intent": "PHOTO_ACTION", "slots": {"template": "open selfie camera"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0393", "utterance": "record a video", "intent": "PHOTO_ACTION", "slots": {"template": "record a video"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0394", "utterance": "choose a photo", "intent": "PHOTO_ACTION", "slots": {"template": "choose a photo"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0395", "utterance": "show recent photos", "intent": "PHOTO_ACTION", "slots": {"template": "show recent photos"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0396", "utterance": "फोटो खींचो", "intent": "PHOTO_ACTION", "slots": {"template": "फोटो खींचो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0397", "utterance": "सेल्फी कैमरा खोलो", "intent": "PHOTO_ACTION", "slots": {"template": "सेल्फी कैमरा खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0398", "utterance": "वीडियो रिकॉर्ड करो", "intent": "PHOTO_ACTION", "slots": {"template": "वीडियो रिकॉर्ड करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0399", "utterance": "फोटो चुनो", "intent": "PHOTO_ACTION", "slots": {"template": "फोटो चुनो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0400", "utterance": "हाल की तस्वीरें दिखाओ", "intent": "PHOTO_ACTION", "slots": {"template": "हाल की तस्वीरें दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0401", "utterance": "open downloads", "intent": "FILE_ACTION", "slots": {"template": "open downloads"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0402", "utterance": "show recent files", "intent": "FILE_ACTION", "slots": {"template": "show recent files"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0403", "utterance": "find file notes.pdf", "intent": "FILE_ACTION", "slots": {"template": "find file {filename}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0404", "utterance": "open documents", "intent": "FILE_ACTION", "slots": {"template": "open documents"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0405", "utterance": "show PDF files", "intent": "FILE_ACTION", "slots": {"template": "show PDF files"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0406", "utterance": "डाउनलोड खोलो", "intent": "FILE_ACTION", "slots": {"template": "डाउनलोड खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0407", "utterance": "हाल की फाइलें दिखाओ", "intent": "FILE_ACTION", "slots": {"template": "हाल की फाइलें दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0408", "utterance": "notes.pdf फाइल ढूँढो", "intent": "FILE_ACTION", "slots": {"template": "{filename} फाइल ढूँढो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0409", "utterance": "डॉक्यूमेंट खोलो", "intent": "FILE_ACTION", "slots": {"template": "डॉक्यूमेंट खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0410", "utterance": "PDF फाइलें दिखाओ", "intent": "FILE_ACTION", "slots": {"template": "PDF फाइलें दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0411", "utterance": "open accessibility settings", "intent": "ACCESSIBILITY", "slots": {"template": "open accessibility settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0412", "utterance": "turn on magnification settings", "intent": "ACCESSIBILITY", "slots": {"template": "turn on magnification settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0413", "utterance": "show text size settings", "intent": "ACCESSIBILITY", "slots": {"template": "show text size settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0414", "utterance": "open screen reader settings", "intent": "ACCESSIBILITY", "slots": {"template": "open screen reader settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0415", "utterance": "show captions settings", "intent": "ACCESSIBILITY", "slots": {"template": "show captions settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0416", "utterance": "एक्सेसिबिलिटी सेटिंग खोलो", "intent": "ACCESSIBILITY", "slots": {"template": "एक्सेसिबिलिटी सेटिंग खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0417", "utterance": "मैग्निफिकेशन सेटिंग दिखाओ", "intent": "ACCESSIBILITY", "slots": {"template": "मैग्निफिकेशन सेटिंग दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0418", "utterance": "टेक्स्ट साइज सेटिंग खोलो", "intent": "ACCESSIBILITY", "slots": {"template": "टेक्स्ट साइज सेटिंग खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0419", "utterance": "स्क्रीन रीडर सेटिंग खोलो", "intent": "ACCESSIBILITY", "slots": {"template": "स्क्रीन रीडर सेटिंग खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0420", "utterance": "कैप्शन सेटिंग दिखाओ", "intent": "ACCESSIBILITY", "slots": {"template": "कैप्शन सेटिंग दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0421", "utterance": "change phone language", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "change phone language"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0422", "utterance": "open language settings", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "open language settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0423", "utterance": "show keyboard language settings", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "show keyboard language settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0424", "utterance": "add a language", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "add a language"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0425", "utterance": "open input settings", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "open input settings"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0426", "utterance": "फोन की भाषा बदलो", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "फोन की भाषा बदलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0427", "utterance": "भाषा सेटिंग खोलो", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "भाषा सेटिंग खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0428", "utterance": "कीबोर्ड भाषा सेटिंग दिखाओ", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "कीबोर्ड भाषा सेटिंग दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0429", "utterance": "नई भाषा जोड़ो", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "नई भाषा जोड़ो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0430", "utterance": "इनपुट सेटिंग खोलो", "intent": "LANGUAGE_SETTINGS", "slots": {"template": "इनपुट सेटिंग खोलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0431", "utterance": "explain photosynthesis", "intent": "HELP_EXPLAIN", "slots": {"template": "explain {topic}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0432", "utterance": "teach me about photosynthesis", "intent": "HELP_EXPLAIN", "slots": {"template": "teach me about {topic}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0433", "utterance": "give a simple explanation of photosynthesis", "intent": "HELP_EXPLAIN", "slots": {"template": "give a simple explanation of {topic}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0434", "utterance": "summarize photosynthesis", "intent": "HELP_EXPLAIN", "slots": {"template": "summarize {topic}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0435", "utterance": "what does photosynthesis mean", "intent": "HELP_EXPLAIN", "slots": {"template": "what does {topic} mean"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0436", "utterance": "photosynthesis समझाओ", "intent": "HELP_EXPLAIN", "slots": {"template": "{topic} समझाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0437", "utterance": "photosynthesis के बारे में बताओ", "intent": "HELP_EXPLAIN", "slots": {"template": "{topic} के बारे में बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0438", "utterance": "photosynthesis आसान भाषा में समझाओ", "intent": "HELP_EXPLAIN", "slots": {"template": "{topic} आसान भाषा में समझाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0439", "utterance": "photosynthesis का सार बताओ", "intent": "HELP_EXPLAIN", "slots": {"template": "{topic} का सार बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0440", "utterance": "photosynthesis का मतलब क्या है", "intent": "HELP_EXPLAIN", "slots": {"template": "{topic} का मतलब क्या है"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0441", "utterance": "what is the weather", "intent": "WEATHER_QUERY", "slots": {"template": "what is the weather"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0442", "utterance": "will it rain today", "intent": "WEATHER_QUERY", "slots": {"template": "will it rain today"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0443", "utterance": "show weather forecast", "intent": "WEATHER_QUERY", "slots": {"template": "show weather forecast"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0444", "utterance": "is it hot outside", "intent": "WEATHER_QUERY", "slots": {"template": "is it hot outside"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0445", "utterance": "weather for Jammu", "intent": "WEATHER_QUERY", "slots": {"template": "weather for {place}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0446", "utterance": "मौसम कैसा है", "intent": "WEATHER_QUERY", "slots": {"template": "मौसम कैसा है"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0447", "utterance": "आज बारिश होगी क्या", "intent": "WEATHER_QUERY", "slots": {"template": "आज बारिश होगी क्या"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0448", "utterance": "मौसम बताओ", "intent": "WEATHER_QUERY", "slots": {"template": "मौसम बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0449", "utterance": "बाहर गर्मी है क्या", "intent": "WEATHER_QUERY", "slots": {"template": "बाहर गर्मी है क्या"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0450", "utterance": "Jammu का मौसम बताओ", "intent": "WEATHER_QUERY", "slots": {"template": "{place} का मौसम बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0451", "utterance": "convert 5 kilometers to miles", "intent": "UNIT_CONVERT", "slots": {"template": "convert {value} kilometers to miles"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0452", "utterance": "convert 5 kg to pounds", "intent": "UNIT_CONVERT", "slots": {"template": "convert {value} kg to pounds"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0453", "utterance": "convert 5 Celsius to Fahrenheit", "intent": "UNIT_CONVERT", "slots": {"template": "convert {value} Celsius to Fahrenheit"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0454", "utterance": "convert 5 liters to milliliters", "intent": "UNIT_CONVERT", "slots": {"template": "convert {value} liters to milliliters"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0455", "utterance": "convert 5 meters to feet", "intent": "UNIT_CONVERT", "slots": {"template": "convert {value} meters to feet"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0456", "utterance": "5 किलोमीटर को मील में बदलो", "intent": "UNIT_CONVERT", "slots": {"template": "{value} किलोमीटर को मील में बदलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0457", "utterance": "5 किलो को पाउंड में बदलो", "intent": "UNIT_CONVERT", "slots": {"template": "{value} किलो को पाउंड में बदलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0458", "utterance": "5 सेल्सियस को फारेनहाइट में बदलो", "intent": "UNIT_CONVERT", "slots": {"template": "{value} सेल्सियस को फारेनहाइट में बदलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0459", "utterance": "5 लीटर को मिलीलीटर में बदलो", "intent": "UNIT_CONVERT", "slots": {"template": "{value} लीटर को मिलीलीटर में बदलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0460", "utterance": "5 मीटर को फीट में बदलो", "intent": "UNIT_CONVERT", "slots": {"template": "{value} मीटर को फीट में बदलो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0461", "utterance": "meaning of brave", "intent": "WORD_MEANING", "slots": {"template": "meaning of {word}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0462", "utterance": "define brave", "intent": "WORD_MEANING", "slots": {"template": "define {word}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0463", "utterance": "synonym of brave", "intent": "WORD_MEANING", "slots": {"template": "synonym of {word}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0464", "utterance": "antonym of brave", "intent": "WORD_MEANING", "slots": {"template": "antonym of {word}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0465", "utterance": "use brave in a sentence", "intent": "WORD_MEANING", "slots": {"template": "use {word} in a sentence"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0466", "utterance": "brave का अर्थ", "intent": "WORD_MEANING", "slots": {"template": "{word} का अर्थ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0467", "utterance": "brave का मतलब बताओ", "intent": "WORD_MEANING", "slots": {"template": "{word} का मतलब बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0468", "utterance": "brave का पर्यायवाची", "intent": "WORD_MEANING", "slots": {"template": "{word} का पर्यायवाची"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0469", "utterance": "brave का विलोम", "intent": "WORD_MEANING", "slots": {"template": "{word} का विलोम"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0470", "utterance": "brave से वाक्य बनाओ", "intent": "WORD_MEANING", "slots": {"template": "{word} से वाक्य बनाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0471", "utterance": "help me study history", "intent": "STUDY_HELP", "slots": {"template": "help me study {subject}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0472", "utterance": "make notes on photosynthesis", "intent": "STUDY_HELP", "slots": {"template": "make notes on {topic}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0473", "utterance": "give important points about photosynthesis", "intent": "STUDY_HELP", "slots": {"template": "give important points about {topic}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0474", "utterance": "quiz me on photosynthesis", "intent": "STUDY_HELP", "slots": {"template": "quiz me on {topic}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0475", "utterance": "explain this lesson", "intent": "STUDY_HELP", "slots": {"template": "explain this lesson"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0476", "utterance": "history पढ़ने में मदद करो", "intent": "STUDY_HELP", "slots": {"template": "{subject} पढ़ने में मदद करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0477", "utterance": "photosynthesis के नोट्स बनाओ", "intent": "STUDY_HELP", "slots": {"template": "{topic} के नोट्स बनाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0478", "utterance": "photosynthesis के महत्वपूर्ण बिंदु बताओ", "intent": "STUDY_HELP", "slots": {"template": "{topic} के महत्वपूर्ण बिंदु बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0479", "utterance": "photosynthesis पर मेरा टेस्ट लो", "intent": "STUDY_HELP", "slots": {"template": "{topic} पर मेरा टेस्ट लो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0480", "utterance": "यह पाठ समझाओ", "intent": "STUDY_HELP", "slots": {"template": "यह पाठ समझाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0481", "utterance": "show installed apps", "intent": "APP_INFO", "slots": {"template": "show installed apps"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0482", "utterance": "is YouTube installed", "intent": "APP_INFO", "slots": {"template": "is {app} installed"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0483", "utterance": "find app YouTube", "intent": "APP_INFO", "slots": {"template": "find app {app}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0484", "utterance": "show app details for YouTube", "intent": "APP_INFO", "slots": {"template": "show app details for {app}"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0485", "utterance": "list recently used apps", "intent": "APP_INFO", "slots": {"template": "list recently used apps"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0486", "utterance": "इंस्टॉल ऐप दिखाओ", "intent": "APP_INFO", "slots": {"template": "इंस्टॉल ऐप दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0487", "utterance": "YouTube इंस्टॉल है क्या", "intent": "APP_INFO", "slots": {"template": "{app} इंस्टॉल है क्या"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0488", "utterance": "YouTube ऐप ढूँढो", "intent": "APP_INFO", "slots": {"template": "{app} ऐप ढूँढो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0489", "utterance": "YouTube की जानकारी दिखाओ", "intent": "APP_INFO", "slots": {"template": "{app} की जानकारी दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0490", "utterance": "हाल में इस्तेमाल ऐप दिखाओ", "intent": "APP_INFO", "slots": {"template": "हाल में इस्तेमाल ऐप दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0491", "utterance": "show phone model", "intent": "DEVICE_INFO", "slots": {"template": "show phone model"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0492", "utterance": "show Android version", "intent": "DEVICE_INFO", "slots": {"template": "show Android version"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0493", "utterance": "show device information", "intent": "DEVICE_INFO", "slots": {"template": "show device information"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0494", "utterance": "what is my screen resolution", "intent": "DEVICE_INFO", "slots": {"template": "what is my screen resolution"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0495", "utterance": "show device details", "intent": "DEVICE_INFO", "slots": {"template": "show device details"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0496", "utterance": "फोन का मॉडल बताओ", "intent": "DEVICE_INFO", "slots": {"template": "फोन का मॉडल बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0497", "utterance": "एंड्रॉयड वर्जन बताओ", "intent": "DEVICE_INFO", "slots": {"template": "एंड्रॉयड वर्जन बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0498", "utterance": "डिवाइस की जानकारी दिखाओ", "intent": "DEVICE_INFO", "slots": {"template": "डिवाइस की जानकारी दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0499", "utterance": "स्क्रीन रिजॉल्यूशन बताओ", "intent": "DEVICE_INFO", "slots": {"template": "स्क्रीन रिजॉल्यूशन बताओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0500", "utterance": "फोन की डिटेल दिखाओ", "intent": "DEVICE_INFO", "slots": {"template": "फोन की डिटेल दिखाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0501", "utterance": "go back", "intent": "EXIT_OR_BACK", "slots": {"template": "go back"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0502", "utterance": "press back", "intent": "EXIT_OR_BACK", "slots": {"template": "press back"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0503", "utterance": "return to previous screen", "intent": "EXIT_OR_BACK", "slots": {"template": "return to previous screen"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0504", "utterance": "close current screen", "intent": "EXIT_OR_BACK", "slots": {"template": "close current screen"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0505", "utterance": "go to home screen", "intent": "EXIT_OR_BACK", "slots": {"template": "go to home screen"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0506", "utterance": "पीछे जाओ", "intent": "EXIT_OR_BACK", "slots": {"template": "पीछे जाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0507", "utterance": "बैक दबाओ", "intent": "EXIT_OR_BACK", "slots": {"template": "बैक दबाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0508", "utterance": "पिछली स्क्रीन पर जाओ", "intent": "EXIT_OR_BACK", "slots": {"template": "पिछली स्क्रीन पर जाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0509", "utterance": "यह स्क्रीन बंद करो", "intent": "EXIT_OR_BACK", "slots": {"template": "यह स्क्रीन बंद करो"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0510", "utterance": "होम स्क्रीन पर जाओ", "intent": "EXIT_OR_BACK", "slots": {"template": "होम स्क्रीन पर जाओ"}, "handler": "intent_router", "requires_slot_extraction": true}
+{"id": "cmd_0511", "utterance": "please open WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0512", "utterance": "can you open WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0513", "utterance": "I want to use WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0514", "utterance": "switch to WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0515", "utterance": "go inside WhatsApp", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0516", "utterance": "जरा WhatsApp खोलना", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0517", "utterance": "मुझे WhatsApp पर जाना है", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0518", "utterance": "WhatsApp लॉन्च करो", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0519", "utterance": "WhatsApp स्टार्ट करो", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0520", "utterance": "WhatsApp ऐप खोल दो", "intent": "OPEN_APP", "slots": {"app": "WhatsApp"}, "handler": "android_app_launcher", "requires_runtime_resolution": true}
+{"id": "cmd_0521", "utterance": "help me with task 521", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0522", "utterance": "help me with task 522", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0523", "utterance": "help me with task 523", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0524", "utterance": "help me with task 524", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0525", "utterance": "help me with task 525", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0526", "utterance": "help me with task 526", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0527", "utterance": "help me with task 527", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0528", "utterance": "help me with task 528", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0529", "utterance": "help me with task 529", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0530", "utterance": "help me with task 530", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0531", "utterance": "help me with task 531", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0532", "utterance": "help me with task 532", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0533", "utterance": "help me with task 533", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0534", "utterance": "help me with task 534", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0535", "utterance": "help me with task 535", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0536", "utterance": "help me with task 536", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0537", "utterance": "help me with task 537", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0538", "utterance": "help me with task 538", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0539", "utterance": "help me with task 539", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0540", "utterance": "help me with task 540", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0541", "utterance": "help me with task 541", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0542", "utterance": "help me with task 542", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0543", "utterance": "help me with task 543", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0544", "utterance": "help me with task 544", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0545", "utterance": "help me with task 545", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0546", "utterance": "help me with task 546", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0547", "utterance": "help me with task 547", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0548", "utterance": "help me with task 548", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0549", "utterance": "help me with task 549", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0550", "utterance": "help me with task 550", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0551", "utterance": "help me with task 551", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0552", "utterance": "help me with task 552", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0553", "utterance": "help me with task 553", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0554", "utterance": "help me with task 554", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0555", "utterance": "help me with task 555", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0556", "utterance": "help me with task 556", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0557", "utterance": "help me with task 557", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0558", "utterance": "help me with task 558", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0559", "utterance": "help me with task 559", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0560", "utterance": "help me with task 560", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0561", "utterance": "help me with task 561", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0562", "utterance": "help me with task 562", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0563", "utterance": "help me with task 563", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0564", "utterance": "help me with task 564", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0565", "utterance": "help me with task 565", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0566", "utterance": "help me with task 566", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0567", "utterance": "help me with task 567", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0568", "utterance": "help me with task 568", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0569", "utterance": "help me with task 569", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0570", "utterance": "help me with task 570", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0571", "utterance": "help me with task 571", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0572", "utterance": "help me with task 572", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0573", "utterance": "help me with task 573", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0574", "utterance": "help me with task 574", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0575", "utterance": "help me with task 575", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0576", "utterance": "help me with task 576", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0577", "utterance": "help me with task 577", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0578", "utterance": "help me with task 578", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0579", "utterance": "help me with task 579", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0580", "utterance": "help me with task 580", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0581", "utterance": "help me with task 581", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0582", "utterance": "help me with task 582", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0583", "utterance": "help me with task 583", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0584", "utterance": "help me with task 584", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0585", "utterance": "help me with task 585", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0586", "utterance": "help me with task 586", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0587", "utterance": "help me with task 587", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0588", "utterance": "help me with task 588", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0589", "utterance": "help me with task 589", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0590", "utterance": "help me with task 590", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0591", "utterance": "help me with task 591", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0592", "utterance": "help me with task 592", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0593", "utterance": "help me with task 593", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0594", "utterance": "help me with task 594", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0595", "utterance": "help me with task 595", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0596", "utterance": "help me with task 596", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0597", "utterance": "help me with task 597", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0598", "utterance": "help me with task 598", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0599", "utterance": "help me with task 599", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
+{"id": "cmd_0600", "utterance": "help me with task 600", "intent": "GENERAL_ASSISTANCE", "slots": {}, "handler": "local_llm"}
