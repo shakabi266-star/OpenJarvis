@@ -33,8 +33,16 @@ class NainaService : Service() {
         private const val CHANNEL = "naina"
         private const val NOTIF_ID = 1
 
-        /** After the wake word or a command, Naina keeps listening this long without needing "Naina" again. */
-        private const val ACTIVE_WINDOW_MS = 12000L
+        /**
+         * Once awake (by "Naina", a tap on the logo, or switching Naina on), Naina keeps listening and
+         * obeying for this long after the last thing you said, without needing "Naina" again.
+         */
+        private const val ACTIVE_WINDOW_MS = 10 * 60 * 1000L
+
+        private val SLEEP_PHRASES = listOf(
+            "सो जाओ", "सो जा", "सो जाइए", "बस नैना", "बस नेना", "आराम करो", "बात खत्म", "बात ख़त्म",
+            "go to sleep", "stop listening", "sleep now"
+        )
 
         @Volatile
         var running = false
@@ -102,14 +110,18 @@ class NainaService : Service() {
         speaker = Speaker(this, prefs.language)
         assistant = Assistant(this, prefs)
         busy = false
-        activeUntil = 0L
+        // Naina is awake as soon as you switch her on, so the first command needs no "Naina".
+        activeUntil = SystemClock.elapsedRealtime() + ACTIVE_WINDOW_MS
         running = true
 
         voice = VoiceEngine(
             Models.dir(this, code).absolutePath,
             onText = { text -> main.post { onHeard(text) } },
             onState = { s ->
-                if (s == "READY") NainaLog.add("तैयार हूँ - \"नैना\" बोलिए")
+                if (s == "READY") {
+                    NainaLog.add("तैयार हूँ - सीधे बोलिए")
+                    main.post { if (running) setListening() }
+                }
                 else NainaLog.add(s)
             }
         ).also { it.start() }
@@ -175,9 +187,12 @@ class NainaService : Service() {
 
     /** Naina is now ready for a command (after "Naina" or a tap on the logo). */
     private fun listenNow() {
+        val wasAwake = SystemClock.elapsedRealtime() < activeUntil
         activeUntil = SystemClock.elapsedRealtime() + ACTIVE_WINDOW_MS
-        NainaLog.add("बोलिए, मैं सुन रही हूँ")
-        beep()
+        if (!wasAwake) {
+            NainaLog.add("बोलिए, मैं सुन रही हूँ")
+            beep()
+        }
         setListening()
     }
 
@@ -206,6 +221,14 @@ class NainaService : Service() {
         val now = SystemClock.elapsedRealtime()
         val awake = !prefs.wakeWord || now < activeUntil
         val afterWake = WakeWord.extract(t)
+
+        val normalized = CommandParser.norm(t)
+        if (awake && SLEEP_PHRASES.any { normalized.contains(CommandParser.norm(it)) }) {
+            activeUntil = 0L
+            bubble?.setState(BubbleOverlay.State.IDLE)
+            NainaLog.add("नैना: ठीक है, सो रही हूँ। जगाने के लिए \"नैना\" बोलिए")
+            return
+        }
 
         val cmd: String = when {
             afterWake != null -> afterWake

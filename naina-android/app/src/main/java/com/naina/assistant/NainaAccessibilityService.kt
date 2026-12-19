@@ -3,13 +3,18 @@ package com.naina.assistant
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.Path
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.util.Base64
+import android.view.Display
+import java.io.ByteArrayOutputStream
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 /**
@@ -41,6 +46,51 @@ class NainaAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         instance = null
         super.onDestroy()
+    }
+
+    // ---------------------------------------------------------------- seeing
+
+    private val shotExecutor = Executors.newSingleThreadExecutor()
+
+    /**
+     * What is on the screen right now as a small JPEG (base64), or null when Android refuses
+     * (older than Android 11, protected screens such as banking apps, or too many requests).
+     * Never call from the main thread.
+     */
+    fun screenshotBase64(): String? {
+        if (Build.VERSION.SDK_INT < 30) return null
+        val latch = CountDownLatch(1)
+        var out: String? = null
+        try {
+            takeScreenshot(Display.DEFAULT_DISPLAY, shotExecutor, object : TakeScreenshotCallback {
+                override fun onSuccess(result: ScreenshotResult) {
+                    try {
+                        val hw = Bitmap.wrapHardwareBuffer(result.hardwareBuffer, result.colorSpace)
+                        if (hw != null) {
+                            val soft = hw.copy(Bitmap.Config.ARGB_8888, false)
+                            hw.recycle()
+                            val scale = 900f / maxOf(soft.width, soft.height)
+                            val small = if (scale < 1f) {
+                                Bitmap.createScaledBitmap(soft, (soft.width * scale).toInt(), (soft.height * scale).toInt(), true)
+                            } else soft
+                            val bos = ByteArrayOutputStream()
+                            small.compress(Bitmap.CompressFormat.JPEG, 65, bos)
+                            out = Base64.encodeToString(bos.toByteArray(), Base64.NO_WRAP)
+                        }
+                        result.hardwareBuffer.close()
+                    } catch (_: Exception) {
+                    }
+                    latch.countDown()
+                }
+
+                override fun onFailure(errorCode: Int) {
+                    latch.countDown()
+                }
+            })
+            latch.await(5, TimeUnit.SECONDS)
+        } catch (_: Exception) {
+        }
+        return out
     }
 
     // ---------------------------------------------------------------- reading

@@ -9,7 +9,9 @@ import android.content.Context
  */
 class Assistant(ctx: Context, private val prefs: Prefs) {
     private val phone = PhoneController(ctx.applicationContext)
-    private val agent = Agent(Brain(prefs), phone)
+    private val agent = Agent(Brain(prefs), phone) {
+        if (prefs.screenVision) NainaAccessibilityService.instance?.screenshotBase64() else null
+    }
 
     fun cancel() {
         agent.cancelled = true

@@ -4,7 +4,12 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Observe screen -> ask Gemini -> run actions -> repeat, until the model says it is done. */
-class Agent(private val brain: Brain, private val phone: PhoneController) {
+class Agent(
+    private val brain: Brain,
+    private val phone: PhoneController,
+    /** Returns a screenshot (JPEG, base64) when "screen vision" is on, otherwise null. */
+    private val screenshot: () -> String? = { null }
+) {
     private val history = ArrayList<JSONObject>()
 
     @Volatile
@@ -12,7 +17,7 @@ class Agent(private val brain: Brain, private val phone: PhoneController) {
 
     fun run(command: String, say: (String) -> Unit) {
         cancelled = false
-        history.add(Brain.msg("user", "User said: $command\n\nCurrent screen:\n${phone.screenText()}"))
+        addUser("User said: $command\n\nCurrent screen:\n${phone.screenText()}")
         trim()
 
         for (step in 1..MAX_STEPS) {
@@ -51,9 +56,23 @@ class Agent(private val brain: Brain, private val phone: PhoneController) {
                 return
             }
             Thread.sleep(900)
-            history.add(Brain.msg("user", "Action results:\n$results\nCurrent screen:\n${phone.screenText()}"))
+            addUser("Action results:\n$results\nCurrent screen:\n${phone.screenText()}")
         }
         say("यह काम पूरा नहीं हो पाया, एक बार फिर बता दीजिए")
+    }
+
+    /** Adds a user turn; the newest one carries a screenshot, older screenshots are dropped to save data. */
+    private fun addUser(text: String) {
+        val shot = try {
+            screenshot()
+        } catch (_: Exception) {
+            null
+        }
+        for (h in history) {
+            val parts = h.optJSONArray("parts") ?: continue
+            while (parts.length() > 1) parts.remove(parts.length() - 1)
+        }
+        history.add(if (shot != null) Brain.msgWithImage("user", text, shot) else Brain.msg("user", text))
     }
 
     private fun trim() {

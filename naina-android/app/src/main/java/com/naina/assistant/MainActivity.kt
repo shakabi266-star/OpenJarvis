@@ -88,13 +88,16 @@ class MainActivity : Activity() {
     )
 
     private companion object {
-        val PURPLE = 0xFF6C3BD1.toInt()
-        val TEXT = 0xFF14131F.toInt()
-        val MUTED = 0xFF6B6B7B.toInt()
-        val SOFT = 0xFFF4F4F8.toInt()
-        val USER_BG = 0xFFEEEAFB.toInt()
-        val LINE = 0xFFEAEAF0.toInt()
-        val GREEN = 0xFF1B8F4B.toInt()
+        val BG = 0xFF0B0A1A.toInt()
+        val CARD = 0xFF171530.toInt()
+        val PURPLE = 0xFF8B5CF6.toInt()
+        val CYAN = 0xFF22D3EE.toInt()
+        val PINK = 0xFFEC4899.toInt()
+        val TEXT = 0xFFF2F1FA.toInt()
+        val MUTED = 0xFF9A98B5.toInt()
+        val SOFT = 0xFF1B1938.toInt()
+        val LINE = 0xFF2A2750.toInt()
+        val GREEN = 0xFF34D399.toInt()
     }
 
     // ------------------------------------------------------------------ building the screen
@@ -103,16 +106,15 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
-        window.statusBarColor = Color.WHITE
-        @Suppress("DEPRECATION")
-        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        window.statusBarColor = BG
+        window.navigationBarColor = BG
 
         val root = FrameLayout(this)
-        root.setBackgroundColor(Color.WHITE)
+        root.setBackgroundColor(BG)
         root.addView(buildChatScreen(), FrameLayout.LayoutParams(-1, -1))
 
         scrim = View(this)
-        scrim.setBackgroundColor(0x66000000)
+        scrim.setBackgroundColor(0x99000000.toInt())
         scrim.visibility = View.GONE
         scrim.setOnClickListener { closeDrawer() }
         root.addView(scrim, FrameLayout.LayoutParams(-1, -1))
@@ -137,7 +139,7 @@ class MainActivity : Activity() {
         bar.setPadding(dp(4), 0, dp(16), 0)
         val menu = TextView(this)
         menu.text = "☰"
-        menu.textSize = 22f
+        menu.textSize = 24f
         menu.setTextColor(TEXT)
         menu.gravity = Gravity.CENTER
         menu.contentDescription = "मेन्यू खोलें"
@@ -145,12 +147,13 @@ class MainActivity : Activity() {
         bar.addView(menu, LinearLayout.LayoutParams(dp(48), dp(56)))
         val title = TextView(this)
         title.text = "नैना"
-        title.textSize = 20f
-        title.setTypeface(title.typeface, Typeface.BOLD)
+        title.textSize = 22f
+        title.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+        title.letterSpacing = 0.04f
         title.setTextColor(TEXT)
         bar.addView(title, LinearLayout.LayoutParams(0, -2, 1f))
         topStatus = TextView(this)
-        topStatus.textSize = 13f
+        topStatus.textSize = 14f
         bar.addView(topStatus)
         col.addView(bar, LinearLayout.LayoutParams(-1, dp(56)))
         col.addView(View(this).also { it.setBackgroundColor(LINE) }, LinearLayout.LayoutParams(-1, dp(1)))
@@ -168,15 +171,18 @@ class MainActivity : Activity() {
         emptyView.orientation = LinearLayout.VERTICAL
         emptyView.gravity = Gravity.CENTER
         emptyView.setPadding(dp(32), 0, dp(32), dp(32))
+        val logo = EyeLogoView(this)
+        emptyView.addView(logo, LinearLayout.LayoutParams(dp(96), dp(96)).also { it.bottomMargin = dp(18) })
         val big = TextView(this)
         big.text = "नैना"
         big.textSize = 40f
-        big.setTypeface(big.typeface, Typeface.BOLD)
+        big.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         big.setTextColor(TEXT)
         big.gravity = Gravity.CENTER
         emptyView.addView(big)
         emptyHint = TextView(this)
-        emptyHint.textSize = 15f
+        emptyHint.textSize = 16f
+        emptyHint.setLineSpacing(0f, 1.2f)
         emptyHint.setTextColor(MUTED)
         emptyHint.gravity = Gravity.CENTER
         emptyHint.setPadding(0, dp(8), 0, 0)
@@ -188,7 +194,7 @@ class MainActivity : Activity() {
         val bottom = LinearLayout(this)
         bottom.orientation = LinearLayout.HORIZONTAL
         bottom.gravity = Gravity.CENTER_VERTICAL
-        bottom.setPadding(dp(10), dp(8), dp(10), dp(10))
+        bottom.setPadding(dp(12), dp(8), dp(12), dp(12))
 
         micBtn = TextView(this)
         micBtn.text = "🎙"
@@ -201,13 +207,13 @@ class MainActivity : Activity() {
         val pill = LinearLayout(this)
         pill.orientation = LinearLayout.HORIZONTAL
         pill.gravity = Gravity.CENTER_VERTICAL
-        pill.background = rounded(SOFT, 26)
+        pill.background = rounded(SOFT, 28).also { it.setStroke(dp(1), LINE) }
         pill.setPadding(dp(16), 0, dp(4), 0)
         input = EditText(this)
         input.hint = "नैना से कुछ भी कहिए…"
         input.setHintTextColor(MUTED)
         input.setTextColor(TEXT)
-        input.textSize = 16f
+        input.textSize = 17f
         input.background = null
         input.inputType = InputType.TYPE_CLASS_TEXT
         input.maxLines = 1
@@ -241,7 +247,7 @@ class MainActivity : Activity() {
 
     private fun buildSettingsPanel(): View {
         val scroll = ScrollView(this)
-        scroll.setBackgroundColor(Color.WHITE)
+        scroll.setBackgroundColor(0xFF110F26.toInt())
         val c = LinearLayout(this)
         c.orientation = LinearLayout.VERTICAL
         c.setPadding(dp(18), dp(24), dp(18), dp(32))
@@ -250,7 +256,7 @@ class MainActivity : Activity() {
         val head = LinearLayout(this)
         head.orientation = LinearLayout.HORIZONTAL
         head.gravity = Gravity.CENTER_VERTICAL
-        val t = label("सेटिंग", 22f, true)
+        val t = label("सेटिंग", 24f, true)
         head.addView(t, LinearLayout.LayoutParams(0, -2, 1f))
         val close = TextView(this)
         close.text = "✕"
@@ -293,13 +299,20 @@ class MainActivity : Activity() {
             row.gravity = Gravity.CENTER_VERTICAL
             val info = TextView(this)
             info.text = p.label + "\n" + p.why
-            info.textSize = 13f
+            info.textSize = 14f
             info.setTextColor(TEXT)
+            info.setPadding(0, dp(8), 0, dp(8))
             val state = TextView(this)
             state.textSize = 18f
             state.setPadding(dp(8), 0, dp(8), 0)
             val b = Button(this)
             b.text = "दें"
+            b.isAllCaps = false
+            b.setTextColor(Color.WHITE)
+            b.stateListAnimator = null
+            b.background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(PURPLE, PINK)).also { it.cornerRadius = dp(14).toFloat() }
+            b.minWidth = dp(64)
+            b.minimumWidth = dp(64)
             b.setOnClickListener { p.request() }
             row.addView(info, LinearLayout.LayoutParams(0, -2, 1f))
             row.addView(state)
@@ -312,10 +325,29 @@ class MainActivity : Activity() {
         c.addView(heading("सुनना"))
         val wake = Switch(this)
         wake.text = "\"नैना\" बोलने पर ही जागो (बंद करने पर जो सुनूँगी उसे कमांड मानूँगी)"
+        wake.setTextColor(TEXT)
+        wake.textSize = 14f
         wake.isChecked = prefs.wakeWord
         wake.setOnCheckedChangeListener { _, checked -> prefs.wakeWord = checked }
         c.addView(wake)
-        c.addView(label("चालू होने पर तैरता लोगो दिखेगा: खींचकर कहीं भी रखिए, दबाकर बोलिए।", 13f, false))
+        c.addView(label("एक बार \"नैना\" कहने (या ऐप में माइक चालू करने) के बाद वह 10 मिनट तक सीधे सुनती रहेगी। रोकने के लिए \"सो जाओ\" बोलिए। तैरता लोगो खींचकर कहीं भी रखिए, दबाकर बोलिए।", 13f, false))
+
+        c.addView(heading("स्क्रीन देखना"))
+        val vision = Switch(this)
+        vision.text = "AI को स्क्रीन की तस्वीर भी दिखाओ"
+        vision.setTextColor(TEXT)
+        vision.textSize = 14f
+        vision.isChecked = prefs.screenVision
+        vision.setOnCheckedChangeListener { _, checked -> prefs.screenVision = checked }
+        c.addView(vision)
+        c.addView(
+            label(
+                "चालू होने पर, AI वाले काम में हर कदम पर आपकी स्क्रीन की छोटी तस्वीर ली जाती है ताकि नैना देख सके कि आप क्या कर रहे हैं और आगे क्या करना है, " +
+                    "जैसे \"स्क्रीन पर क्या है?\" पूछना। इसके लिए Accessibility, इंटरनेट और API key चाहिए, और Android 11 या उससे नया फ़ोन। " +
+                    "यह तस्वीर AI कंपनी को जाती है, इसलिए बैंक, पासवर्ड और OTP वाली स्क्रीन पर इसे बंद रखिए।",
+                13f, false
+            )
+        )
 
         c.addView(heading("AI (वैकल्पिक)"))
         c.addView(
@@ -335,11 +367,13 @@ class MainActivity : Activity() {
         keyEdit.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         keyEdit.hint = "API key"
         keyEdit.setText(prefs.apiKey)
+        styleEdit(keyEdit)
         c.addView(keyEdit)
         c.addView(label("मॉडल का नाम:", 13f, false))
         modelEdit = EditText(this)
         modelEdit.inputType = InputType.TYPE_CLASS_TEXT
         modelEdit.setText(prefs.model)
+        styleEdit(modelEdit)
         c.addView(modelEdit)
         c.addView(button("सेव करो और API जाँचो") { saveAndTestApi() })
 
@@ -429,9 +463,11 @@ class MainActivity : Activity() {
         row.gravity = Gravity.END
         val tv = TextView(this)
         tv.text = text
-        tv.textSize = 16f
-        tv.setTextColor(TEXT)
-        tv.background = rounded(USER_BG, 18)
+        tv.textSize = 17f
+        tv.setTextColor(Color.WHITE)
+        tv.background = GradientDrawable(
+            GradientDrawable.Orientation.TL_BR, intArrayOf(0xFF6D4AE0.toInt(), 0xFF9B4DDB.toInt())
+        ).also { it.cornerRadii = floatArrayOf(dp(20).toFloat(), dp(20).toFloat(), dp(20).toFloat(), dp(20).toFloat(), dp(6).toFloat(), dp(6).toFloat(), dp(20).toFloat(), dp(20).toFloat()) }
         tv.setPadding(dp(14), dp(10), dp(14), dp(10))
         tv.maxWidth = (resources.displayMetrics.widthPixels * 0.78f).toInt()
         row.addView(tv)
@@ -442,9 +478,9 @@ class MainActivity : Activity() {
     private fun nainaText(text: String): View {
         val tv = TextView(this)
         tv.text = text
-        tv.textSize = 16f
+        tv.textSize = 17f
         tv.setTextColor(TEXT)
-        tv.setLineSpacing(0f, 1.15f)
+        tv.setLineSpacing(0f, 1.25f)
         tv.layoutParams = rowParams(8)
         return tv
     }
@@ -467,7 +503,7 @@ class MainActivity : Activity() {
 
     private fun updateSend() {
         val has = input.text.toString().isNotBlank()
-        sendBtn.setTextColor(if (has) PURPLE else 0xFFB5B5C3.toInt())
+        sendBtn.setTextColor(if (has) CYAN else 0xFF55536F.toInt())
         sendBtn.isEnabled = has
     }
 
@@ -497,13 +533,15 @@ class MainActivity : Activity() {
         // top bar and mic
         topStatus.text = if (running) "● सुन रही है" else "बंद"
         topStatus.setTextColor(if (running) GREEN else MUTED)
-        micBtn.background = oval(if (running) PURPLE else SOFT)
-        micBtn.setTextColor(if (running) Color.WHITE else TEXT)
+        micBtn.background = if (running) GradientDrawable(
+            GradientDrawable.Orientation.TL_BR, intArrayOf(CYAN, PURPLE, PINK)
+        ).also { it.shape = GradientDrawable.OVAL } else oval(SOFT).also { it.setStroke(dp(1), LINE) }
+        micBtn.setTextColor(Color.WHITE)
 
         // empty page hint
         emptyHint.text = when {
             !micOk || !modelOk -> "शुरू करने के लिए ऊपर बाईं ओर ☰ खोलिए, आवाज़ का मॉडल डाउनलोड कीजिए और अनुमतियाँ दीजिए।"
-            running -> "\"नैना\" बोलकर कहिए, या नीचे लिखिए।"
+            running -> "सीधे बोलिए, \"नैना\" कहना ज़रूरी नहीं। रोकने के लिए \"सो जाओ\" कहिए।"
             else -> "नीचे 🎙 दबाकर नैना को चालू कीजिए, या यहीं लिखकर कहिए।"
         }
 
@@ -579,7 +617,7 @@ class MainActivity : Activity() {
                 "❌ " + (e.message ?: e.toString())
             }
             ui.post {
-                AlertDialog.Builder(this).setTitle("API जाँच").setMessage(msg).setPositiveButton("ठीक है", null).show()
+                AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK).setTitle("API जाँच").setMessage(msg).setPositiveButton("ठीक है", null).show()
                 refresh()
             }
         }
@@ -704,15 +742,25 @@ class MainActivity : Activity() {
         val t = TextView(this)
         t.text = s
         t.textSize = size
-        t.setTextColor(if (size <= 13f) MUTED else TEXT)
+        t.setTextColor(if (size <= 14f) MUTED else TEXT)
+        if (size <= 14f) t.setLineSpacing(0f, 1.2f)
         if (bold) t.setTypeface(t.typeface, Typeface.BOLD)
         t.setPadding(0, dp(6), 0, dp(6))
         return t
     }
 
+    private fun styleEdit(e: EditText) {
+        e.setTextColor(TEXT)
+        e.setHintTextColor(MUTED)
+        e.textSize = 14f
+        e.background = rounded(CARD, 12).also { it.setStroke(dp(1), LINE) }
+        e.setPadding(dp(14), dp(10), dp(14), dp(10))
+    }
+
     private fun heading(s: String): TextView {
-        val t = label(s, 17f, true)
-        t.setPadding(0, dp(24), 0, dp(4))
+        val t = label(s, 18f, true)
+        t.setTextColor(CYAN)
+        t.setPadding(0, dp(26), 0, dp(4))
         return t
     }
 
@@ -720,7 +768,15 @@ class MainActivity : Activity() {
         val b = Button(this)
         b.text = s
         b.isAllCaps = false
+        b.textSize = 14f
+        b.setTextColor(TEXT)
+        b.stateListAnimator = null
+        b.background = rounded(CARD, 14).also { it.setStroke(dp(1), LINE) }
+        b.setPadding(dp(14), dp(10), dp(14), dp(10))
         b.setOnClickListener { onClick() }
+        val lp = LinearLayout.LayoutParams(-1, -2)
+        lp.topMargin = dp(8)
+        b.layoutParams = lp
         return b
     }
 }

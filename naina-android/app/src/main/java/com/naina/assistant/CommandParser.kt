@@ -194,7 +194,7 @@ object CommandParser {
     // ------------------------------------------------------------------ main entry
 
     fun parse(raw: String): Result? {
-        val t = norm(raw)
+        val t = SpeechFix.apply(raw)
         if (t.isEmpty()) return null
         val words = tokens(t)
 

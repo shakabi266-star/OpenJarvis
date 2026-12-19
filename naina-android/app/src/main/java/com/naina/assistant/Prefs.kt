@@ -28,6 +28,11 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("wakeWord", true)
         set(v) { sp.edit().putBoolean("wakeWord", v).apply() }
 
+    /** true = the AI also gets a screenshot at every step (needs Accessibility + an online AI key). */
+    var screenVision: Boolean
+        get() = sp.getBoolean("screenVision", false)
+        set(v) { sp.edit().putBoolean("screenVision", v).apply() }
+
     /** Where the floating logo was left (screen pixels); -1 = not moved yet. */
     var bubbleX: Int
         get() = sp.getInt("bubbleX", -1)
