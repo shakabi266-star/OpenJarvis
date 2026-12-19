@@ -1,0 +1,22 @@
+{
+  "name": "Offline AI Command & Knowledge Dataset",
+  "version": "2.0.0",
+  "command_count": 600,
+  "intent_count": 33,
+  "languages": [
+    "English",
+    "Hindi",
+    "Spanish",
+    "French",
+    "German",
+    "Arabic (starter patterns)"
+  ],
+  "files": [
+    "commands_600.jsonl",
+    "knowledge_base.jsonl",
+    "conversation_examples.jsonl",
+    "android_executor_spec.json",
+    "README.md"
+  ],
+  "purpose": "Command routing and local knowledge starter dataset; not a model checkpoint or a complete ChatGPT replacement."
+}
