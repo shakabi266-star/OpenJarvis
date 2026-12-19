@@ -44,8 +44,7 @@ class NainaService : Service() {
     private var worker = Executors.newSingleThreadExecutor()
     private lateinit var prefs: Prefs
     private lateinit var speaker: Speaker
-    private lateinit var agent: Agent
-    private lateinit var phone: PhoneController
+    private lateinit var assistant: Assistant
     private var voice: VoiceEngine? = null
     private var bubble: BubbleOverlay? = null
     private val toIdle = Runnable { bubble?.setState(BubbleOverlay.State.IDLE) }
@@ -74,7 +73,7 @@ class NainaService : Service() {
             }
             ACTION_CANCEL -> {
                 if (running) {
-                    agent.cancelled = true
+                    assistant.cancel()
                     speaker.stop()
                 }
             }
@@ -101,8 +100,7 @@ class NainaService : Service() {
         }
         if (worker.isShutdown) worker = Executors.newSingleThreadExecutor()
         speaker = Speaker(this, prefs.language)
-        phone = PhoneController(this)
-        agent = Agent(Brain(prefs), phone)
+        assistant = Assistant(this, prefs)
         busy = false
         activeUntil = 0L
         running = true
@@ -129,8 +127,8 @@ class NainaService : Service() {
         voice = null
         bubble?.hide()
         bubble = null
-        if (this::agent.isInitialized) {
-            agent.cancelled = true
+        if (this::assistant.isInitialized) {
+            assistant.cancel()
             speaker.shutdown()
         }
         if (wasRunning) NainaLog.add("Naina बंद")
@@ -199,7 +197,7 @@ class NainaService : Service() {
         if (busy) {
             val p = CommandParser.parse(t)
             if (p != null && p.cancel) {
-                agent.cancelled = true
+                assistant.cancel()
                 speaker.stop()
             }
             return
@@ -236,13 +234,7 @@ class NainaService : Service() {
         }
         worker.execute {
             try {
-                agent.cancelled = false
-                val local = CommandParser.parse(cmd)
-                when {
-                    local != null -> runLocal(local, speak)
-                    prefs.apiKey.isNotBlank() -> agent.run(cmd, speak)
-                    else -> speak("यह मुझे समझ नहीं आया। ऐप में API key डालेंगे तो मैं और काम कर पाऊँगी।")
-                }
+                assistant.run(cmd, speak)
             } catch (e: Exception) {
                 NainaLog.add("गड़बड़: ${e.message}")
             }
@@ -257,34 +249,4 @@ class NainaService : Service() {
         }
     }
 
-    private fun runLocal(r: CommandParser.Result, speak: (String) -> Unit) {
-        if (r.cancel) {
-            speak(r.say)
-            return
-        }
-        var firstResult = ""
-        var failed: String? = null
-        for ((i, a) in r.actions.withIndex()) {
-            val res = phone.execute(a)
-            NainaLog.add("• ${a.optString("type")}: $res")
-            if (i == 0) firstResult = res
-            if (!res.startsWith("ok") && !r.speakResult && failed == null) failed = res
-            if (i < r.actions.size - 1) Thread.sleep(700)
-        }
-        val say = when {
-            failed != null -> failureText(failed)
-            r.speakResult -> r.say.replace("%s", firstResult.removePrefix("ok").trim())
-            else -> r.say
-        }
-        speak(say)
-    }
-
-    private fun failureText(res: String): String = when {
-        res.contains("Accessibility") -> "पहले Naina ऐप में Accessibility चालू कीजिए"
-        res.contains("अनुमति") -> res
-        res.contains("app not found") -> "यह ऐप मुझे फ़ोन में नहीं मिला"
-        res.contains("contact not found") -> "यह नाम contacts में नहीं मिला"
-        res.contains("not found") -> "स्क्रीन पर यह नहीं दिखा"
-        else -> "यह काम नहीं हो पाया"
-    }
 }
