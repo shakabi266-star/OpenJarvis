@@ -22,8 +22,14 @@ class Assistant(ctx: Context, private val prefs: Prefs) {
         val local = CommandParser.parse(cmd)
         when {
             local != null -> runLocal(local, speak)
-            prefs.apiKey.isNotBlank() -> agent.run(cmd, speak)
-            else -> speak("यह मुझे समझ नहीं आया। ऐप में API key डालेंगे तो मैं और काम कर पाऊँगी।")
+            else -> {
+                val chat = Chitchat.reply(cmd, prefs.language.startsWith("hi"))
+                when {
+                    chat != null -> speak(chat)
+                    prefs.apiKey.isNotBlank() -> agent.run(cmd, speak)
+                    else -> speak("यह मुझे समझ नहीं आया। ऐप में API key डालेंगे तो मैं और काम कर पाऊँगी।")
+                }
+            }
         }
     }
 
